@@ -2,116 +2,193 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="google-site-verification" content="o4Kx3nv6QbTnX-3uEJTYt46DykIvtn0xxZeIbYy1yAg" />
-
-    <title>Engr. Joever L. Sayson</title>
-    <meta name="description" content="Software Engineer specializing in AI & Machine Learning, full-stack application development, system architecture, and hardware-software integration. Based in General Santos City, Philippines." />
-    <meta name="author" content="Joever L. Sayson" />
-    <meta name="theme-color" content="#030305" />
-    <link rel="canonical" href="https://saysonjoever9.vercel.app/" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Joever L. Sayson  Software Engineer | AI & Systems" />
-    <meta property="og:description" content="I design, build, and integrate intelligent software systems  AI, full-stack, and embedded." />
-    <meta property="og:url" content="https://saysonjoever9.vercel.app/" />
-    <meta property="og:image" content="https://saysonjoever9.vercel.app/image/og-cover.jpg" />
-    <meta property="og:site_name" content="Joever L. Sayson" />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Joever L. Sayson  Software Engineer" />
-    <meta name="twitter:description" content="AI, full-stack, and embedded systems engineer building complete intelligent solutions." />
-    <meta name="twitter:image" content="https://saysonjoever9.vercel.app/image/og-cover.jpg" />
-
-    <link rel="icon" type="image/svg+xml" href="image/logo-mark.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-    <script>
-        (function() {
-            try {
-                const saved = localStorage.getItem("theme");
-                const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-                if (saved === "light" || (!saved && prefersLight)) {
-                    document.documentElement.setAttribute("data-theme", "light");
-                }
-            } catch (e) {}
-        })();
-    </script>
-    <link rel="stylesheet" href="style.css" />
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Joever L. Sayson – Software and AI Engineer</title>
+    <meta name="description" content="Computer engineer building AI, full-stack and embedded systems. Author of published CNN research on banana pest and disease monitoring.">
+    <meta property="og:title" content="Joever L. Sayson – Software and AI Engineer">
+    <meta property="og:description" content="AI, full-stack and hardware-integrated systems from General Santos City, Philippines.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#08090D">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308090D'/%3E%3Cpath d='M9 8h14M16 8v12a5 5 0 0 1-9 3' fill='none' stroke='%23F5F5F7' stroke-width='2.5'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
-    <!-- LOADER LOGIC: Kung wala pa naka-agi sa loader, i-redirect didto -->
-    <script>
-        if (!sessionStorage.getItem('introSeen')) {
-            sessionStorage.setItem('introSeen', '1');
-            window.location.replace('loader.html');
-        }
-    </script>
-    <!-- Mobile header -->
-    <header class="mobile-header" id="mobileHeader">
-        <a href="home.html" class="mobile-logo" data-frame-link="home.html" aria-label="Home">
-            <img src="image/logo-mark.svg" alt="Joever Sayson logo" class="logo-img" width="40" height="40" />
-            <span class="logo-text">Engr. Joever<span>.dev</span></span>
-        </a>
-        <div class="mobile-actions">
-            <button class="theme-toggle" id="themeToggleMobile" aria-label="Toggle theme">
-        <i class="fa-solid fa-moon"></i>
-      </button>
-            <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
-        <i class="fa-solid fa-bars"></i>
-      </button>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+        <div class="wrap">
+            <nav aria-label="Main">
+                <a class="mono" href="#top" aria-label="Joever Sayson, home">
+                    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 8h14M16 8v12a5 5 0 0 1-9 3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+                    <span>Joever Sayson</span></a>
+                <button id="mb" aria-expanded="false" aria-controls="menu">Menu</button>
+                <ul id="menu">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#expertise">Expertise</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#research">Research</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#recognition">Recognition</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <a class="btn cta" href="#contact">Get in touch</a>
+            </nav>
         </div>
     </header>
 
-    <!-- Sidebar -->
-    <aside class="sidebar" id="sidebar">
-        <a href="home.html" class="logo" data-frame-link="home.html" aria-label="Home">
-            <img src="image/logo-mark.svg" alt="Joever Sayson logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
-            <span class="logo-mark" style="display:none;">JS</span>
-            <span class="logo-text">Engr. Joever<span>.dev</span></span>
-        </a>
+    <main id="main">
+        <section class="hero" id="top">
+            <div class="wrap">
+                <p class="where">Engr. Joever L. Sayson, General Santos City</p>
+                <h1>Software that sees, decides, and acts.</h1>
+                <div class="hero-foot">
+                    <div>
+                        <p class="lead">I build AI, full-stack and embedded systems end to end: models that classify, software that decides, databases that remember, and hardware that does something about it.</p>
+                        <div class="acts"><a class="btn p" href="#projects">Explore projects</a><a class="btn" href="https://saysonjoever9.vercel.app/image/JOEVER_LOBO_SAYSON_CV.pdf" rel="noopener">Download resume</a></div>
+                    </div>
+                    <figure>
+                        <figcaption>One signal through the AgriGuard system</figcaption>
+                        <ol class="path">
+                            <li><strong>Camera and sensors</strong>Capture field images and data</li>
+                            <li><strong>CNN model</strong>Classifies pest and disease</li>
+                            <li><strong>Decision layer</strong>Spray or no spray</li>
+                            <li><strong>Actuators</strong>Automated spraying</li>
+                            <li><strong>Dashboard</strong>Monitoring and records</li>
+                        </ol>
+                    </figure>
+                </div>
+            </div>
+        </section>
 
-        <button class="mobile-close" id="mobileClose" aria-label="Close menu">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
+        <section id="about">
+            <div class="wrap">
+                <p class="statement">I am a Computer Engineering graduate who builds complete systems, not isolated apps. AI analyzes the data, software makes the decision, a database keeps the record, and hardware carries out the action.</p>
+                <div class="two">
+                    <div>
+                        <p>Since 2023 I have worked as a freelance engineer across web, mobile, computer-vision and IoT projects, and I currently maintain a hospital medical records system.</p>
+                        <p>I use ChatGPT, GitHub Copilot and Claude in my workflow to move faster on debugging, refactoring and system design, and I treat their output as something to test, not trust.</p>
+                    </div>
+                    <ol class="layers" aria-label="How I structure a system">
+                        <li><strong>AI layer</strong>Analyzes data, classifies images, predicts</li>
+                        <li><strong>Software layer</strong>Logic, decisions, workflows</li>
+                        <li><strong>Data layer</strong>Stores and protects information</li>
+                        <li><strong>Interface layer</strong>Web and mobile apps</li>
+                        <li><strong>Hardware layer</strong>Sensing, spraying, control</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
 
-        <nav class="side-links" id="sideLinks" aria-label="Primary">
-            <a href="home.html" class="nav-link active" data-frame-link="home.html"><i class="fa-solid fa-house"></i><span>Home</span></a>
-            <a href="about.html" class="nav-link" data-frame-link="about.html"><i class="fa-solid fa-user"></i><span>About</span></a>
-            <a href="experience.html" class="nav-link" data-frame-link="experience.html"><i class="fa-solid fa-briefcase"></i><span>Experience</span></a>
-            <a href="skills.html" class="nav-link" data-frame-link="skills.html"><i class="fa-solid fa-code"></i><span>Skills</span></a>
-            <a href="projects.html" class="nav-link" data-frame-link="projects.html"><i class="fa-solid fa-diagram-project"></i><span>Projects</span></a>
-            <a href="research.html" class="nav-link" data-frame-link="research.html"><i class="fa-solid fa-flask"></i><span>Research</span></a>
-            <a href="certificates.html" class="nav-link" data-frame-link="certificates.html"><i class="fa-solid fa-certificate"></i><span>Certificates</span></a>
-            <a href="qa.html" class="nav-link" data-frame-link="qa.html"><i class="fa-solid fa-clipboard-check"></i><span>System Evaluator</span></a>
-            <a href="approach.html" class="nav-link" data-frame-link="approach.html"><i class="fa-solid fa-compass-drafting"></i><span>Approach</span></a>
-            <a href="contact.html" class="nav-link" data-frame-link="contact.html"><i class="fa-solid fa-envelope"></i><span>Contact</span></a>
-        </nav>
+        <section id="expertise">
+            <div class="wrap">
+                <h2>Expertise, by discipline</h2>
+                <div id="disciplines" class="discs"></div>
+                <h3 class="sub">Boards I build on</h3>
+                <ul id="boards" class="boards"></ul>
+            </div>
+        </section>
 
-        <div class="sidebar-bottom">
-            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
-        <i class="fa-solid fa-moon"></i>
-        <span>Dark Mode</span>
-      </button>
-        </div>
-    </aside>
+        <section id="projects">
+            <div class="wrap">
+                <h2>Case studies and evaluations</h2>
+                <div class="filters" role="group" aria-label="Filter projects">
+                    <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="ai">AI and IoT</button><button aria-pressed="false" data-f="web">Full-stack</button><button aria-pressed="false" data-f="qa">QA evaluations</button>
+                </div>
+                <div id="cases"></div>
+                <div id="qa" class="qa">
+                    <h3>QA evaluations of live and local systems</h3>
+                    <p>Functional, security, UX, accessibility and performance reviews, each written up with specific findings. Tools: Playwright, Cypress, Selenium, Postman, JMeter, Lighthouse CI, plus manual and alpha testing.</p>
+                    <ul id="qaList"></ul>
+                </div>
+            </div>
+        </section>
 
-    <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+        <section id="research" class="alt">
+            <div class="wrap">
+                <article class="paper">
+                    <p class="venue">American Journal of Agricultural Science, Engineering, and Technology. Vol. 10, No. 2 (2026)</p>
+                    <h2>Pest and Disease Monitoring System for Banana Lakatan Farming Using CNN Algorithm</h2>
+                    <p>The paper applies convolutional neural networks to agricultural monitoring, combining image classification with IoT-based automated spraying in one smart-agriculture system.</p>
+                    <ul class="tags">
+                        <li>CNN</li>
+                        <li>Computer vision</li>
+                        <li>IoT integration</li>
+                        <li>Smart agriculture</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
 
-    <main class="main-content">
-        <iframe id="content-frame" src="home.html" title="Portfolio Content" loading="eager" allow="clipboard-write"></iframe>
+        <section id="experience">
+            <div class="wrap">
+                <h2>Experience</h2>
+                <ol id="jobs" class="jobs"></ol>
+            </div>
+        </section>
+
+        <section id="recognition">
+            <div class="wrap">
+                <p class="medal">1st place, R12 ICpEP.SE Sumobot, 2026</p>
+                <p class="medal-sub">Regional champion, Region 12 (SOCCSKSARGEN). Robotics, embedded programming and hardware integration under competition pressure.</p>
+                <h3 class="sub">Certificates</h3>
+                <div id="certFeatured"></div>
+                <div id="certGroups" class="cert-groups"></div>
+                <dialog id="certDialog" aria-label="Certificate">
+                    <button class="x" type="button" data-close aria-label="Close">Close</button>
+                    <img alt="" src="">
+                    <div>
+                        <p class="lvl"></p>
+                        <h3></h3>
+                        <dl></dl>
+                    </div>
+                </dialog>
+            </div>
+        </section>
+
+        <section id="process" class="alt">
+            <div class="wrap">
+                <h2>How a project moves</h2>
+                <ol id="steps" class="steps"></ol>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="wrap">
+                <h2>Have a system that needs building?</h2>
+                <a class="mail" href="mailto:saysonjoever9@gmail.com">saysonjoever9@gmail.com</a>
+                <div class="two">
+                    <form id="f" novalidate>
+                        <label>Name<input name="name" autocomplete="name" required><span class="err" aria-live="polite"></span></label>
+                        <label>Email<input name="email" type="email" autocomplete="email" required><span class="err" aria-live="polite"></span></label>
+                        <label>Subject<input name="subject" required><span class="err" aria-live="polite"></span></label>
+                        <label>Message<textarea name="message" rows="5" required></textarea><span class="err" aria-live="polite"></span></label>
+                        <label class="hp" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
+                        <div><button class="btn p" type="submit">Open in my email app</button></div>
+                        <p id="fs" role="status"></p>
+                    </form>
+                    <ul class="links">
+                        <li><a href="https://github.com/saysonjoever9" rel="noopener">GitHub</a></li>
+                        <li><a href="https://www.facebook.com/lance.sayson.58" rel="noopener">Facebook</a></li>
+                        <li><a href="https://saysonjoever9.vercel.app" rel="noopener">Previous portfolio</a></li>
+                        <li><a href="https://saysonjoever9.vercel.app/image/JOEVER_LOBO_SAYSON_CV.pdf" rel="noopener">Resume (PDF)</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
     </main>
 
+    <footer>
+        <div class="wrap"><span id="y"></span><span>Joever L. Sayson, General Santos City</span></div>
+    </footer>
+    <noscript><p style="padding:16px">Projects and experience need JavaScript. Email saysonjoever9@gmail.com or see saysonjoever9.vercel.app.</p></noscript>
+    <script src="data.js"></script>
     <script src="script.js"></script>
+    <script src="background.js"></script>
 </body>
 
 </html>

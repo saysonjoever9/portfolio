@@ -1,0 +1,15 @@
+{
+    "redirects": [
+        { "source": "/loader.html", "destination": "/", "permanent": true },
+        { "source": "/home.html", "destination": "/#home", "permanent": true },
+        { "source": "/about.html", "destination": "/#about", "permanent": true },
+        { "source": "/experience.html", "destination": "/#experience", "permanent": true },
+        { "source": "/skills.html", "destination": "/#skills", "permanent": true },
+        { "source": "/projects.html", "destination": "/#projects", "permanent": true },
+        { "source": "/research.html", "destination": "/#research", "permanent": true },
+        { "source": "/certificates.html", "destination": "/#certificates", "permanent": true },
+        { "source": "/qa.html", "destination": "/#qa", "permanent": true },
+        { "source": "/approach.html", "destination": "/#approach", "permanent": true },
+        { "source": "/contact.html", "destination": "/#contact", "permanent": true }
+    ]
+}
