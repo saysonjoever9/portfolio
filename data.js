@@ -1,5 +1,158 @@
 /* Content only. Edit here; components in script.js render it. */
 window.DATA = {
+  contact: {
+    email: "saysonjoever9@gmail.com",
+    /* Paste a Formspree (or similar) endpoint here to send inquiries straight to your inbox.
+           Leave empty to open the visitor's email app instead. */
+    endpoint: "",
+    response: "within two business days",
+    budgets: [
+      "Not sure yet",
+      "Under PHP 25,000",
+      "PHP 25,000 to 100,000",
+      "PHP 100,000 to 300,000",
+      "Above PHP 300,000",
+    ],
+    timelines: [
+      "Not sure yet",
+      "Within 1 month",
+      "1 to 3 months",
+      "3 to 6 months",
+      "Ongoing support",
+    ],
+  },
+  services: [
+    {
+      name: "Custom Software Development",
+      solves:
+        "Off-the-shelf software forces your team to bend its workflow around the tool, or leaves gaps no product covers.",
+      who: "Small businesses, clinics, schools and startups with a process no existing product fits.",
+      delivers:
+        "A written scope, working software built to it, source code, deployment and handover documentation.",
+      benefit:
+        "Software that matches how you work, which you own and can extend.",
+    },
+    {
+      name: "Full-Stack Web Application Development",
+      solves:
+        "Paper, chat and spreadsheet workflows that cause errors, duplicated records and delays.",
+      who: "Shops, organizations and startups that need a web system with logins, data and reports.",
+      delivers:
+        "Responsive front end, backend and API, database, role-based access and deployment, in Laravel, React, Node.js, Flask or the stack that fits.",
+      benefit:
+        "One system your staff can use from any device, with records that stay consistent.",
+    },
+    {
+      name: "Mobile Application Development",
+      solves:
+        "Customers or staff need your service on a phone, and a desktop website is not enough.",
+      who: "Businesses, schools and research teams that need an Android and iOS app.",
+      delivers:
+        "A cross-platform app in Flutter or React Native, connected to a backend, with a test build and release support.",
+      benefit:
+        "One codebase for both platforms, so less to build and less to maintain.",
+    },
+    {
+      name: "AI and Machine Learning Solutions",
+      solves:
+        "Visual or repetitive judgment work that is slow, inconsistent or does not scale with people alone.",
+      who: "Agriculture, education and research teams with image or sensor data and a decision to support.",
+      delivers:
+        "Dataset review, a trained and evaluated model (CNN, transfer learning), an interface or API to use it, and a plain-language report of accuracy and limits.",
+      benefit:
+        "Faster, more consistent decisions, with honest numbers on where the model can fail.",
+    },
+    {
+      name: "Business Process Automation",
+      solves:
+        "Repetitive tasks such as retyping data, compiling reports and sending notices by hand.",
+      who: "Offices, shops and school or clinic administrators with routine paperwork.",
+      delivers:
+        "A process review, scripts or workflow tools, automated reports and notifications, links between your existing tools, and documentation.",
+      benefit: "Hours of routine work removed and fewer manual errors.",
+    },
+    {
+      name: "System Development and Integration",
+      solves:
+        "Separate systems that do not talk to each other, so data is entered twice or goes missing.",
+      who: "Organizations running several tools, or a legacy system, that need to work together.",
+      delivers:
+        "API and data-sync design, integration code, data migration, testing against real records, and documentation.",
+      benefit: "A single source of truth and less duplicated work.",
+    },
+    {
+      name: "Database Design and Management",
+      solves:
+        "Data scattered across files, duplicated, slow to query or poorly protected.",
+      who: "Anyone outgrowing spreadsheets, or inheriting a database nobody fully understands.",
+      delivers:
+        "A relational schema in MySQL or PostgreSQL, migration from spreadsheets, tuned queries, a backup plan and access control.",
+      benefit: "Records that are reliable, searchable and protected.",
+    },
+    {
+      name: "Hardware–Software and IoT Integration",
+      solves:
+        "Equipment, sensors or cameras that produce data nobody collects or acts on.",
+      who: "Farms, storage facilities, labs and makers who want monitoring or automated control.",
+      delivers:
+        "Sensor and actuator wiring and firmware on Arduino, ESP32, ESP32-CAM or Raspberry Pi, a communication layer to your software, plus a dashboard and alerts.",
+      benefit:
+        "Monitoring and automatic action without someone checking by hand.",
+    },
+    {
+      name: "Technical Support and System Maintenance",
+      solves: "Software that breaks, ages or loses its developer after launch.",
+      who: "Teams running a system with no in-house developer.",
+      delivers:
+        "Bug fixes, updates, backups, performance and security checks, user support and written maintenance notes.",
+      benefit: "A system that keeps working, with one person who knows it.",
+    },
+  ],
+  engage: [
+    [
+      "Small-scale projects",
+      "A landing site, a single feature, a script, a bug fix or a prototype. A short scope that is quick to approve.",
+      "Good for: a first project together, or a clearly bounded task.",
+    ],
+    [
+      "Custom software projects",
+      "A full system built from requirements: data model, backend, interface, deployment and handover.",
+      "Good for: businesses replacing manual or spreadsheet workflows.",
+    ],
+    [
+      "Business automation",
+      "Removing repetitive work such as reports, notices, data entry and syncing between tools.",
+      "Good for: offices and shops where routine tasks take staff time.",
+    ],
+    [
+      "AI and machine learning implementation",
+      "Image classification or prediction models, trained and evaluated on your data, with an interface to use them.",
+      "Good for: teams with image or sensor data and a clear decision to support.",
+    ],
+    [
+      "Long-term development and maintenance",
+      "Ongoing improvements, fixes, updates and support after launch, on a regular or as-needed basis.",
+      "Good for: systems that need a developer who already knows them.",
+    ],
+  ],
+  estimate: [
+    [
+      "Send the inquiry",
+      "Describe the problem, who will use the system and your timeline in the form below.",
+    ],
+    [
+      "Clarify",
+      "I reply with questions and, if useful, a short call or chat to confirm what you need.",
+    ],
+    [
+      "Receive the estimate",
+      "A written scope, timeline and cost, based on what the work actually involves.",
+    ],
+    [
+      "Start building",
+      "Once the scope is agreed, work moves in stages you can review.",
+    ],
+  ],
   expertise: [
     [
       "Software engineering",
@@ -35,6 +188,7 @@ window.DATA = {
       cat: "web",
       kind: "Educational web guide for students",
       title: "Fieldwork: explore the five computing disciplines",
+      svc: "Full-Stack Web Application Development",
       url: "https://fieldwork-lemon.vercel.app/",
       stack: [
         "Computer Science",
@@ -52,6 +206,9 @@ window.DATA = {
       cat: "ai",
       kind: "AI, IoT and hardware. Thesis, published.",
       title: "AgriGuard: pest and disease monitoring for banana Lakatan",
+      svc: "Hardware–Software and IoT Integration",
+      outcome:
+        "Published in the American Journal of Agricultural Science, Engineering, and Technology, Vol. 10, No. 2 (2026).",
       stack: [
         "Python",
         "TensorFlow",
@@ -82,6 +239,7 @@ window.DATA = {
       cat: "ai",
       kind: "Computer vision",
       title: "PlantDoc: one model for many crops",
+      svc: "AI and Machine Learning Solutions",
       stack: ["Python", "TensorFlow", "OpenCV", "Flask"],
       problem:
         "Most plant-disease models cover a single crop, which does not help farmers who grow several.",
@@ -97,6 +255,7 @@ window.DATA = {
       cat: "web",
       kind: "Full-stack. Real business client.",
       title: "Stock management and sales system for an electronics shop",
+      svc: "Full-Stack Web Application Development",
       stack: ["Laravel", "PHP", "MySQL"],
       problem:
         "A local electronics and sensors shop tracked inventory by hand, causing stockouts, mismatched sales records and no separation of roles.",
@@ -159,6 +318,16 @@ window.DATA = {
       "LC Rokawit",
       "Load speed, navigation across viewports",
       "https://lcrokawit.com/",
+    ],
+    [
+      "Logic Lab, learning workspace",
+      "Complex UI/UX: multi-step workspace flows, navigation clarity, form validation, responsive layout",
+      "https://thesis-frontend-1mxy.onrender.com/",
+    ],
+    [
+      "Vitol, deepfake video detection",
+      "Complex UI/UX: video upload flow, loading and error states, readability of forensic signals and heatmap",
+      "https://vi-tol.vercel.app/",
     ],
     ["InsightAttend", "HR-approved password recovery, leave deactivation", ""],
     [

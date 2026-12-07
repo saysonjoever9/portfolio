@@ -10,6 +10,7 @@
     --vio: #8B5CF6;
     --bd: #262A35;
     --bad: #ff8a8a;
+    --ok: #3ECF8E;
     --max: 1180px;
     --pad: clamp(20px, 5vw, 56px);
     --gap: clamp(48px, 6vw, 80px);
@@ -22,7 +23,7 @@
 }
 
 @media (prefers-color-scheme:light) {
-    :root {
+     :root {
         --bg: #F7F7F9;
         --s1: #fff;
         --s2: #EDEFF3;
@@ -32,6 +33,7 @@
         --vio: #6D3FD6;
         --bd: #D5D9E2;
         --bad: #B3261E;
+        --ok: #17805A;
         color-scheme: light
     }
 }
@@ -359,6 +361,48 @@ figcaption {
 .path strong {
     display: block;
     font: 700 1rem var(--display);
+    color: var(--tx)
+}
+
+
+/* Hero portrait: a plain studio photo, hairline frame, caption underneath. No glow, no ring. */
+
+.hero-top {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 32px clamp(32px, 5vw, 64px);
+    align-items: end
+}
+
+.hero-top h1 {
+    font-size: clamp(2.3rem, 5.2vw, 4.4rem);
+    max-width: 14ch;
+    line-height: .96
+}
+
+.portrait {
+    width: 100%;
+    max-width: 607px;
+    justify-self: end
+}
+
+.portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #E6E8EE;
+    border: 1px solid var(--bd)
+}
+
+.portrait figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 10px 0 0
+}
+
+.portrait strong {
+    font: 700 .95rem var(--display);
     color: var(--tx)
 }
 
@@ -786,6 +830,7 @@ footer .wrap {
     .cta {
         display: none
     }
+    .hero-top,
     .hero-foot,
     .two,
     .case,
@@ -794,6 +839,10 @@ footer .wrap {
     }
     .case.flip header {
         order: 0
+    }
+    .portrait {
+        justify-self: start;
+        max-width: 480px
     }
     .disc,
     .job {
@@ -1074,5 +1123,227 @@ dialog h3 {
     .cert-feat dd,
     dialog dd {
         margin-bottom: 8px
+    }
+}
+
+
+/* Client-focused additions */
+
+.intro {
+    color: var(--tx2);
+    font-size: 1.05rem;
+    margin: -12px 0 clamp(24px, 3vw, 40px);
+    max-width: 62ch
+}
+
+.avail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    font-size: .92rem;
+    color: var(--tx)
+}
+
+.avail span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ok)
+}
+
+.proofs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin-top: 24px;
+    font-size: .9rem;
+    color: var(--tx2)
+}
+
+.proofs li {
+    position: relative;
+    padding-left: 14px
+}
+
+.proofs li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .62em;
+    width: 6px;
+    height: 1px;
+    background: var(--blue)
+}
+
+
+/* Services */
+
+.svc {
+    counter-reset: sv
+}
+
+.svc-item {
+    counter-increment: sv;
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 12px clamp(24px, 5vw, 64px);
+    padding: 24px 0;
+    border-top: 1px solid var(--bd)
+}
+
+.svc-item h3::before {
+    content: counter(sv, decimal-leading-zero);
+    display: block;
+    font: 700 .85rem var(--display);
+    color: var(--blue);
+    margin-bottom: 10px
+}
+
+.svc-item h3 {
+    font-size: 1.3rem;
+    margin-bottom: 12px
+}
+
+.svc-item>div a {
+    font-size: .92rem;
+    color: var(--blue)
+}
+
+.svc-item dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 10px 20px;
+    font-size: .96rem
+}
+
+.svc-item dt {
+    color: var(--tx2)
+}
+
+.svc-item dd {
+    margin: 0
+}
+
+
+/* Case studies */
+
+.case-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    margin-top: 16px!important
+}
+
+.shots {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px
+}
+
+.shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--bd)
+}
+
+
+/* Engagement */
+
+.engage .job h3 {
+    font-size: 1.1rem
+}
+
+.steps.four {
+    grid-template-columns: repeat(4, 1fr)
+}
+
+.cta-row {
+    margin-top: clamp(28px, 4vw, 44px)
+}
+
+
+/* Inquiry form */
+
+select {
+    font: inherit;
+    font-size: 1rem;
+    color: var(--tx);
+    background: var(--s1);
+    border: 1px solid var(--bd);
+    padding: 12px 14px;
+    width: 100%;
+    border-radius: 0
+}
+
+select:focus {
+    outline: 2px solid var(--blue);
+    outline-offset: 0;
+    border-color: var(--blue)
+}
+
+.row2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px
+}
+
+.resp {
+    color: var(--tx2);
+    margin-bottom: clamp(24px, 3vw, 36px)
+}
+
+#fs.bad {
+    color: var(--bad)
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait
+}
+
+.ns {
+    padding: 16px
+}
+
+
+/* Persistent CTA on small screens */
+
+.float {
+    display: none
+}
+
+@media (max-width:900px) {
+    .float {
+        display: block;
+        position: fixed;
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        z-index: 15;
+        min-height: 44px
+    }
+    .svc-item {
+        grid-template-columns: 1fr
+    }
+    .steps.four {
+        grid-template-columns: 1fr 1fr
+    }
+    footer {
+        padding-bottom: 88px
+    }
+}
+
+@media (max-width:560px) {
+    .svc-item dl {
+        grid-template-columns: 1fr;
+        gap: 0
+    }
+    .svc-item dd {
+        margin-bottom: 10px
+    }
+    .row2 {
+        grid-template-columns: 1fr
     }
 }
