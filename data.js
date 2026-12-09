@@ -3,7 +3,7 @@ window.DATA = {
   contact: {
     email: "saysonjoever9@gmail.com",
     /* Paste a Formspree (or similar) endpoint here to send inquiries straight to your inbox.
-                   Leave empty to open the visitor's email app instead. */
+                       Leave empty to open the visitor's email app instead. */
     endpoint: "",
     response: "within two business days",
     budgets: [
@@ -348,18 +348,28 @@ window.DATA = {
       "Medical records system management",
       "Mindanao Medical Center, Inc., General Santos City. Full-time.",
       "Maintaining the hospital’s records management system: encoding and validating patient information, supporting data privacy and access control, and troubleshooting for users.",
+      "image/logo-mmc.png",
     ],
     [
       "2023 to present",
       "Freelance software engineer",
       "Remote and General Santos City",
       "End-to-end projects in full-stack and mobile (Laravel, React, Flutter), computer vision (Python, TensorFlow, OpenCV) and IoT systems linking applications to Arduino, ESP32 and Raspberry Pi.",
+      "image/logo-joever.svg",
+    ],
+    [
+      "2025 to present",
+      "Freelance data analyst",
+      "Dun & Bradstreet (dnb.com), remote",
+      "Freelance data analysis: cleaning and validating business data, finding patterns and anomalies, and turning the results into clear reports and summaries the team can act on.",
+      "image/logo-dnb.png",
     ],
     [
       "June to July 2025",
       "On-the-job training",
       "Mommy Gina Tuna Resources Inc., General Santos City",
       "Helped build and test internal web applications, configured an IoT room-temperature monitoring system for storage areas, and handled network troubleshooting and IT support.",
+      "image/logo-mgtr.png",
     ],
   ],
   /* level: "International and national" | "Regional". type: what the certificate says. img: file in /images, shown cropped to the paper. */
