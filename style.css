@@ -1347,3 +1347,11 @@ button:disabled {
         grid-template-columns: 1fr
     }
 }
+
+input[hidden] {
+    display: none !important;
+}
+
+#budgetCustom {
+    margin-top: 8px;
+}

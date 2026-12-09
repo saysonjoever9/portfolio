@@ -3,7 +3,7 @@ window.DATA = {
   contact: {
     email: "saysonjoever9@gmail.com",
     /* Paste a Formspree (or similar) endpoint here to send inquiries straight to your inbox.
-           Leave empty to open the visitor's email app instead. */
+                   Leave empty to open the visitor's email app instead. */
     endpoint: "",
     response: "within two business days",
     budgets: [
@@ -329,6 +329,11 @@ window.DATA = {
       "Complex UI/UX: video upload flow, loading and error states, readability of forensic signals and heatmap",
       "https://vi-tol.vercel.app/",
     ],
+    [
+      "EPROP VIEW, environmental property risk dashboard",
+      "Login flow and access to the risk assessment dashboard",
+      "https://eprop-view.vercel.app/",
+    ],
     ["InsightAttend", "HR-approved password recovery, leave deactivation", ""],
     [
       "Micro-expression detection system",
@@ -372,6 +377,22 @@ window.DATA = {
       "Engr. Percila M. Panagdato, PCpE (Overall Chairman, ICpEP IntNatCon 2023; President, ICpEP-R12); Dr. Roben A. Juanatas, PCpE (National President, ICpEP)",
   },
   certs: [
+    {
+      year: 2026,
+      img: "image/11.jpg",
+      level: "Regional",
+      type: "Certificate of First Place",
+      title: "Sumobot competition",
+      event: "10th ICpEP.SE Regional Convention",
+      date: "13 February 2026",
+      venue: "KCC Convention Hall, General Santos City",
+      theme:
+        "One-ICpEP: Nation Building thru Engineering: Inspiring Change, Excellence, and Partnership",
+      issuer:
+        "Institute of Computer Engineers of the Philippines, Student Edition, Region XII",
+      signed:
+        "Engr. Mark Bryan Tenebroso (ICpEP RXII President); Raven April Shayne F. Visitas (ICpEP.SE RXII President)",
+    },
     {
       year: 2026,
       img: "image/6.jpg",
