@@ -1193,6 +1193,46 @@ dialog h3 {
     background: var(--blue)
 }
 
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin: 28px 0 0;
+    border-top: 1px solid var(--bd)
+}
+
+.stats>div {
+    padding: 14px 12px 0 0;
+    border-right: 1px solid var(--bd)
+}
+
+.stats>div:last-child {
+    border-right: 0
+}
+
+.stats dt {
+    font-size: .8rem;
+    color: var(--tx2);
+    margin-bottom: 4px
+}
+
+.stats dd {
+    margin: 0;
+    font: 800 clamp(1.4rem, 2.6vw, 2rem)/1 var(--display);
+    letter-spacing: -.03em;
+    color: var(--tx)
+}
+
+@media (max-width:560px) {
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 0
+    }
+    .stats>div:nth-child(2) {
+        border-right: 0
+    }
+}
+
 
 /* Services */
 
@@ -1371,4 +1411,156 @@ input[hidden] {
 
 #budgetCustom {
     margin-top: 8px;
+}
+
+
+/* Scroll progress bar */
+
+#progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0;
+    background: linear-gradient(90deg, var(--blue), var(--vio));
+    z-index: 30;
+    pointer-events: none;
+    transition: width .1s linear
+}
+
+
+/* Scroll reveal */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .6s ease, transform .6s ease
+}
+
+.reveal.in {
+    opacity: 1;
+    transform: none
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none
+    }
+}
+
+
+/* Back to top */
+
+#top-btn {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 16;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: var(--s1);
+    border: 1px solid var(--bd);
+    color: var(--tx);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity .2s, transform .2s, visibility .2s
+}
+
+#top-btn.show {
+    opacity: 1;
+    visibility: visible;
+    transform: none
+}
+
+#top-btn:hover {
+    border-color: var(--blue);
+    color: var(--blue)
+}
+
+@media (max-width:900px) {
+    #top-btn {
+        bottom: calc(72px + env(safe-area-inset-bottom, 0px))
+    }
+}
+
+
+/* Interaction polish */
+
+.case,
+.svc-item,
+.job,
+.disc {
+    transition: background .2s
+}
+
+.case:hover,
+.svc-item:hover {
+    background: color-mix(in srgb, var(--s2) 40%, transparent)
+}
+
+.cert-row:hover .cert-thumb {
+    border-color: var(--blue)
+}
+
+.flow li {
+    transition: transform .15s
+}
+
+.flow li:hover {
+    transform: translateX(2px)
+}
+
+
+/* Print: clean, ink-friendly resume */
+
+@media print {
+    #bg,
+    header,
+    #progress,
+    #top-btn,
+    .float,
+    .filters,
+    #qa,
+    #contact form,
+    .links,
+    .acts,
+    .skip,
+    noscript {
+        display: none !important
+    }
+     :root {
+        --bg: #fff;
+        --s1: #fff;
+        --s2: #f2f2f2;
+        --tx: #000;
+        --tx2: #333;
+        --bd: #bbb;
+        --blue: #000;
+        --vio: #000
+    }
+    body {
+        font-size: 11pt
+    }
+    section {
+        padding: 16px 0;
+        break-inside: avoid
+    }
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important
+    }
+    a {
+        text-decoration: none
+    }
+    .case,
+    .job,
+    .svc-item {
+        break-inside: avoid
+    }
 }

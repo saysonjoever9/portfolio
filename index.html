@@ -165,6 +165,7 @@
 
 <body>
     <canvas id="bg" aria-hidden="true"></canvas>
+    <div id="progress" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
     <header>
         <div class="wrap">
@@ -214,6 +215,20 @@
                             <li>Systems built for real clients</li>
                             <li>One engineer from database to hardware</li>
                         </ul>
+                        <dl class="stats" aria-label="At a glance">
+                            <div><dt>Years building</dt>
+                                <dd data-count="3" data-suffix="+">0</dd>
+                            </div>
+                            <div><dt>Disciplines</dt>
+                                <dd data-count="5">0</dd>
+                            </div>
+                            <div><dt>Published paper</dt>
+                                <dd data-count="1">0</dd>
+                            </div>
+                            <div><dt>Regional 1st place</dt>
+                                <dd data-count="1">0</dd>
+                            </div>
+                        </dl>
                     </div>
                     <figure>
                         <figcaption>One signal through the AgriGuard system</figcaption>
@@ -374,6 +389,9 @@
         <div class="wrap"><span id="y"></span><span>Joever L. Sayson, General Santos City</span></div>
     </footer>
     <a id="float" class="btn p float" href="#contact" hidden>Start a Project</a>
+    <button id="top-btn" type="button" aria-label="Back to top" title="Back to top">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
     <noscript><p class="ns">Services, projects and the inquiry form need JavaScript. Email saysonjoever9@gmail.com instead.</p></noscript>
     <script src="data.js"></script>
     <script src="script.js"></script>
