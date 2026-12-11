@@ -2,8 +2,6 @@
 window.DATA = {
   contact: {
     email: "saysonjoever9@gmail.com",
-    /* Paste a Formspree (or similar) endpoint here to send inquiries straight to your inbox.
-                       Leave empty to open the visitor's email app instead. */
     endpoint: "",
     response: "within two business days",
     budgets: [
@@ -185,6 +183,24 @@ window.DATA = {
   ],
   cases: [
     {
+      cat: "ai",
+      kind: "AI-powered research assistant. [Personal project / Client build].",
+      title: "ResearchMate AI: [one-line description of what it does]",
+      svc: "AI and Machine Learning Solutions",
+      url: "https://researchmate-ai-delta.vercel.app/",
+      stack: ["[Framework]", "[Backend]", "[Model/API]", "[Database]"],
+      problem:
+        "[What research problem it solves. Example: Students and researchers spend hours summarizing papers, finding related work, and formatting citations by hand.]",
+      solution:
+        "What the app actually does. Example: A web app that accepts a paper or query, retrieves relevant passages, and returns summaries and answers with sources cited.",
+      role: [
+        "What you built  e.g. frontend in React, backend API, model integration",
+        "Data pipeline, prompt design, retrieval setup",
+        "Evaluation and deployment on Vercel",
+      ],
+      flow: ["User query", "Retrieval", "Model", "Answer with sources"],
+    },
+    {
       cat: "web",
       kind: "Educational web guide for students",
       title: "Fieldwork: explore the five computing disciplines",
@@ -206,7 +222,7 @@ window.DATA = {
       cat: "ai",
       kind: "AI, IoT and hardware. Thesis, published.",
       title: "AgriGuard: pest and disease monitoring for banana Lakatan",
-      svc: "Hardware–Software and IoT Integration",
+      svc: "Hardware Software and IoT Integration",
       outcome:
         "Published in the American Journal of Agricultural Science, Engineering, and Technology, Vol. 10, No. 2 (2026).",
       stack: [
@@ -372,7 +388,6 @@ window.DATA = {
       "image/logo-mgtr.png",
     ],
   ],
-  /* level: "International and national" | "Regional". type: what the certificate says. img: file in /images, shown cropped to the paper. */
   featuredCert: {
     img: "image/8.jpg",
     level: "International and national",
