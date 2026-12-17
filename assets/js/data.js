@@ -154,7 +154,7 @@ window.DATA = {
   expertise: [
     [
       "Software engineering",
-      "Full-stack web and mobile apps in Python, JavaScript, TypeScript, C, C++, C#, Java, PHP and Dart. React, Vue, Angular, Tailwind, Laravel, Node.js, Express, Flask, React Native, Flutter. MySQL and PostgreSQL.",
+      "Full-stack web and mobile apps in Python, JavaScript, TypeScript, C, C++, C#, Java, PHP and Dart. React, Vue, Angular, Tailwind, Laravel, Node.js, Express, Flask, React Native, Flutter. Google Search Console, MySQL and PostgreSQL. ",
     ],
     [
       "AI and machine learning",
@@ -193,7 +193,13 @@ window.DATA = {
       image: "assets/images/work/researchmate.webp",
       imageAlt:
         "ResearchMate AI topic discovery screen with discipline filters and generated research topics.",
-      stack: ["React", "Vite", "Tailwind CSS", "OpenAlex + Crossref", "LocalStorage"],
+      stack: [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "OpenAlex + Crossref",
+        "LocalStorage",
+      ],
       problem:
         "Students and early-career researchers bounce between separate tools to choose a topic, find related studies, track research gaps, and format citations. The process is slow and easy to lose track of.",
       solution:
@@ -204,7 +210,12 @@ window.DATA = {
         "Implemented topic discovery, gap finder, RRL/RRS matrices, question and methodology tools.",
         "Added APA 7 citation export, local project storage, and an optional Gemini or Claude assistant with a rule-based fallback.",
       ],
-      flow: ["Topic discovery", "Literature search", "Gaps & matrices", "Citations & notes"],
+      flow: [
+        "Topic discovery",
+        "Literature search",
+        "Gaps & matrices",
+        "Citations & notes",
+      ],
     },
     {
       cat: "web",
@@ -228,7 +239,12 @@ window.DATA = {
         "Students choosing a computing program often cannot tell the five disciplines apart or see what each one does in practice.",
       solution:
         "A guide that explains each discipline through real-world applications, challenges and learning resources. It states plainly that course lists are representative, programs and job titles vary by school and country, and challenges are proposed solutions, not deployed systems.",
-      flow: ["Choose a discipline", "Hospital scenario", "Compare roles", "Find resources"],
+      flow: [
+        "Choose a discipline",
+        "Hospital scenario",
+        "Compare roles",
+        "Find resources",
+      ],
     },
     {
       cat: "ai",
@@ -282,7 +298,12 @@ window.DATA = {
         "Applied transfer learning to a pre-trained CNN backbone.",
         "Wrote the Flask inference server and upload interface, and evaluated failure modes.",
       ],
-      flow: ["Leaf image upload", "OpenCV pipeline", "Transfer-learned CNN", "Diagnosis + confidence"],
+      flow: [
+        "Leaf image upload",
+        "OpenCV pipeline",
+        "Transfer-learned CNN",
+        "Diagnosis + confidence",
+      ],
     },
     {
       cat: "web",
@@ -301,7 +322,12 @@ window.DATA = {
         "Built the Laravel backend with role-based access control.",
         "Implemented stock deduction, low-stock alerts, reporting and receipts.",
       ],
-      flow: ["Products & stock", "Point-of-sale entry", "Stock deducted", "Alerts & reports"],
+      flow: [
+        "Products & stock",
+        "Point-of-sale entry",
+        "Stock deducted",
+        "Alerts & reports",
+      ],
     },
   ],
   qa: [
@@ -579,7 +605,8 @@ window.DATA = {
       full: "assets/images/certificates/full/8.webp",
       level: "International and national",
       type: "Certificate of Participation",
-      title: "3rd International Convention and 11th National Convention of ICpEP",
+      title:
+        "3rd International Convention and 11th National Convention of ICpEP",
       date: "14 to 16 September 2023 (certificate dated 15 September)",
       venue: "The Farm @ Carpenter Hill, Koronadal City, South Cotabato",
       theme:
