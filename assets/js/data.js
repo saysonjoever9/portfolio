@@ -1,4 +1,4 @@
-/* Content only. Edit here; components in script.js render it. */
+﻿/* Content only. Edit here; components in script.js render it. */
 window.DATA = {
   contact: {
     email: "saysonjoever9@gmail.com",
@@ -184,28 +184,39 @@ window.DATA = {
   cases: [
     {
       cat: "ai",
-      kind: "AI-powered research assistant. [Personal project / Client build].",
-      title: "ResearchMate AI: [one-line description of what it does]",
+      kind: "AI-assisted research workspace",
+      title: "ResearchMate AI",
+      summary:
+        "A browser-based workspace for topic discovery, literature search, and citation export.",
       svc: "AI and Machine Learning Solutions",
       url: "https://researchmate-ai-delta.vercel.app/",
-      stack: ["[Framework]", "[Backend]", "[Model/API]", "[Database]"],
+      image: "assets/images/work/researchmate.webp",
+      imageAlt:
+        "ResearchMate AI topic discovery screen with discipline filters and generated research topics.",
+      stack: ["React", "Vite", "Tailwind CSS", "OpenAlex + Crossref", "LocalStorage"],
       problem:
-        "[What research problem it solves. Example: Students and researchers spend hours summarizing papers, finding related work, and formatting citations by hand.]",
+        "Students and early-career researchers bounce between separate tools to choose a topic, find related studies, track research gaps, and format citations. The process is slow and easy to lose track of.",
       solution:
-        "What the app actually does. Example: A web app that accepts a paper or query, retrieves relevant passages, and returns summaries and answers with sources cited.",
+        "A browser-based research workspace covering topic discovery, live literature search through OpenAlex and Crossref, gap finding, RRL and RRS matrices, question and methodology builders, APA 7 citation export, project notes, and an optional AI assistant.",
       role: [
-        "What you built  e.g. frontend in React, backend API, model integration",
-        "Data pipeline, prompt design, retrieval setup",
-        "Evaluation and deployment on Vercel",
+        "Built the React and Tailwind interface, onboarding flow, and browser-based workspace.",
+        "Integrated live OpenAlex literature search and Crossref DOI lookup.",
+        "Implemented topic discovery, gap finder, RRL/RRS matrices, question and methodology tools.",
+        "Added APA 7 citation export, local project storage, and an optional Gemini or Claude assistant with a rule-based fallback.",
       ],
-      flow: ["User query", "Retrieval", "Model", "Answer with sources"],
+      flow: ["Topic discovery", "Literature search", "Gaps & matrices", "Citations & notes"],
     },
     {
       cat: "web",
       kind: "Educational web guide for students",
       title: "Fieldwork: explore the five computing disciplines",
+      summary:
+        "A plain-language guide that makes the five computing disciplines concrete for incoming students.",
       svc: "Full-Stack Web Application Development",
       url: "https://fieldwork-lemon.vercel.app/",
+      image: "assets/images/work/fieldwork.webp",
+      imageAlt:
+        "Fieldwork homepage asking how computing solves real problems, with a hospital scenario and five discipline tabs.",
       stack: [
         "Computer Science",
         "Computer Engineering",
@@ -217,12 +228,15 @@ window.DATA = {
         "Students choosing a computing program often cannot tell the five disciplines apart or see what each one does in practice.",
       solution:
         "A guide that explains each discipline through real-world applications, challenges and learning resources. It states plainly that course lists are representative, programs and job titles vary by school and country, and challenges are proposed solutions, not deployed systems.",
+      flow: ["Choose a discipline", "Hospital scenario", "Compare roles", "Find resources"],
     },
     {
       cat: "ai",
       kind: "AI, IoT and hardware. Thesis, published.",
       title: "AgriGuard: pest and disease monitoring for banana Lakatan",
-      svc: "Hardware Software and IoT Integration",
+      summary:
+        "A CNN-based monitor that classifies crop disease and triggers automated spraying.",
+      svc: "Hardware–Software and IoT Integration",
       outcome:
         "Published in the American Journal of Agricultural Science, Engineering, and Technology, Vol. 10, No. 2 (2026).",
       stack: [
@@ -244,7 +258,7 @@ window.DATA = {
         "Developed the monitoring dashboard and database integration.",
       ],
       flow: [
-        "Camera and sensors",
+        "Camera & sensors",
         "CNN model",
         "Decision layer",
         "Actuators",
@@ -255,6 +269,8 @@ window.DATA = {
       cat: "ai",
       kind: "Computer vision",
       title: "PlantDoc: one model for many crops",
+      summary:
+        "A transfer-learning model that diagnoses 33 plant diseases across multiple crops.",
       svc: "AI and Machine Learning Solutions",
       stack: ["Python", "TensorFlow", "OpenCV", "Flask"],
       problem:
@@ -266,11 +282,14 @@ window.DATA = {
         "Applied transfer learning to a pre-trained CNN backbone.",
         "Wrote the Flask inference server and upload interface, and evaluated failure modes.",
       ],
+      flow: ["Leaf image upload", "OpenCV pipeline", "Transfer-learned CNN", "Diagnosis + confidence"],
     },
     {
       cat: "web",
       kind: "Full-stack. Real business client.",
       title: "Stock management and sales system for an electronics shop",
+      summary:
+        "Inventory and point-of-sale software for a local electronics and sensors shop.",
       svc: "Full-Stack Web Application Development",
       stack: ["Laravel", "PHP", "MySQL"],
       problem:
@@ -282,6 +301,7 @@ window.DATA = {
         "Built the Laravel backend with role-based access control.",
         "Implemented stock deduction, low-stock alerts, reporting and receipts.",
       ],
+      flow: ["Products & stock", "Point-of-sale entry", "Stock deducted", "Alerts & reports"],
     },
   ],
   qa: [
@@ -364,47 +384,56 @@ window.DATA = {
       "Medical records system management",
       "Mindanao Medical Center, Inc., General Santos City. Full-time.",
       "Maintaining the hospital’s records management system: encoding and validating patient information, supporting data privacy and access control, and troubleshooting for users.",
-      "image/logo-mmc.png",
+      "assets/images/logos/logo-mmc.png",
     ],
     [
       "2023 to present",
       "Freelance software engineer",
       "Remote and General Santos City",
       "End-to-end projects in full-stack and mobile (Laravel, React, Flutter), computer vision (Python, TensorFlow, OpenCV) and IoT systems linking applications to Arduino, ESP32 and Raspberry Pi.",
-      "image/logo-joever.svg",
+      "assets/images/logos/logo-joever.svg",
     ],
     [
       "2025 to present",
       "Freelance data analyst",
       "Dun & Bradstreet (dnb.com), remote",
       "Freelance data analysis: cleaning and validating business data, finding patterns and anomalies, and turning the results into clear reports and summaries the team can act on.",
-      "image/logo-dnb.png",
+      "assets/images/logos/logo-dnb.png",
     ],
     [
       "June to July 2025",
       "On-the-job training",
       "Mommy Gina Tuna Resources Inc., General Santos City",
       "Helped build and test internal web applications, configured an IoT room-temperature monitoring system for storage areas, and handled network troubleshooting and IT support.",
-      "image/logo-mgtr.png",
+      "assets/images/logos/logo-mgtr.png",
     ],
   ],
   featuredCert: {
-    img: "image/8.jpg",
-    level: "International and national",
-    type: "Certificate of Participation",
-    title: "3rd International Convention and 11th National Convention of ICpEP",
-    date: "14 to 16 September 2023 (certificate dated 15 September)",
-    venue: "The Farm @ Carpenter Hill, Koronadal City, South Cotabato",
-    theme:
-      "Engineering Digital Transformation for Smart and Sustainable Communities",
-    issuer: "Institute of Computer Engineers of the Philippines (ICpEP)",
-    signed:
-      "Engr. Percila M. Panagdato, PCpE (Overall Chairman, ICpEP IntNatCon 2023; President, ICpEP-R12); Dr. Roben A. Juanatas, PCpE (National President, ICpEP)",
+    year: 2026,
+    w: 1800,
+    h: 1276,
+    img: "assets/images/certificates/thumb/12.webp",
+    full: "assets/images/certificates/full/12.webp",
+    level: "International",
+    type: "Certificate of Publication",
+    title:
+      "Pest and Disease Monitoring System for Banana Lakatan Farming Using CNN Algorithm",
+    event:
+      "American Journal of Agricultural Science, Engineering, and Technology (AJASET)",
+    date: "13 June 2026",
+    published: "Volume 10, Issue 2 (2026)",
+    manuscript: "AJASET-7712",
+    authors:
+      "Joever L. Sayson, Zyryx H. Lusañes, Yzyl S. Domingo, Hardy M. Bankas, Lloyd O. Arenas",
+    issn: "2158-8104 (Online), 2164-0920 (Print)",
+    issuer: "e-palli (journals.e-palli.com), Managing Editor, AJASET",
+    signed: "",
   },
   certs: [
     {
       year: 2026,
-      img: "image/11.jpg",
+      img: "assets/images/certificates/thumb/11.webp",
+      full: "assets/images/certificates/full/11.webp",
       level: "Regional",
       type: "Certificate of First Place",
       title: "Sumobot competition",
@@ -420,7 +449,8 @@ window.DATA = {
     },
     {
       year: 2026,
-      img: "image/6.jpg",
+      img: "assets/images/certificates/thumb/6.webp",
+      full: "assets/images/certificates/full/6.webp",
       level: "Regional",
       type: "Certificate of Appreciation",
       title: "10th ICpEP.SE Regional Convention",
@@ -434,7 +464,8 @@ window.DATA = {
     },
     {
       year: 2026,
-      img: "image/7.jpg",
+      img: "assets/images/certificates/thumb/7.webp",
+      full: "assets/images/certificates/full/7.webp",
       level: "Regional",
       type: "Certificate of Appreciation",
       title: "Tech Talk I",
@@ -446,7 +477,8 @@ window.DATA = {
     },
     {
       year: 2026,
-      img: "image/10.jpg",
+      img: "assets/images/certificates/thumb/10.webp",
+      full: "assets/images/certificates/full/10.webp",
       level: "Regional",
       type: "Certificate of Appreciation",
       title: "Tech Talk II",
@@ -458,7 +490,8 @@ window.DATA = {
     },
     {
       year: 2025,
-      img: "image/9.jpg",
+      img: "assets/images/certificates/thumb/9.webp",
+      full: "assets/images/certificates/full/9.webp",
       level: "Regional",
       type: "Certificate of Participation",
       title: "9th ICpEP.SE Regional Convention",
@@ -472,7 +505,8 @@ window.DATA = {
     },
     {
       year: 2025,
-      img: "image/3.jpg",
+      img: "assets/images/certificates/thumb/3.webp",
+      full: "assets/images/certificates/full/3.webp",
       level: "Regional",
       type: "Certificate of Appreciation",
       title: "Ethical AI for Sustainable Solution",
@@ -484,7 +518,8 @@ window.DATA = {
     },
     {
       year: 2025,
-      img: "image/4.jpg",
+      img: "assets/images/certificates/thumb/4.webp",
+      full: "assets/images/certificates/full/4.webp",
       level: "Regional",
       type: "Certificate of Appreciation",
       title: "Innovate Technology and Technopreneurship",
@@ -497,7 +532,8 @@ window.DATA = {
     },
     {
       year: 2024,
-      img: "image/5.jpg",
+      img: "assets/images/certificates/thumb/5.webp",
+      full: "assets/images/certificates/full/5.webp",
       level: "Regional",
       type: "Certificate of Participation",
       title: "Artificial Intelligence",
@@ -510,7 +546,8 @@ window.DATA = {
     },
     {
       year: 2024,
-      img: "image/1.jpg",
+      img: "assets/images/certificates/thumb/1.webp",
+      full: "assets/images/certificates/full/1.webp",
       level: "Regional",
       type: "Certificate of Participation",
       title: "8th ICpEP.SE Regional Convention",
@@ -524,7 +561,8 @@ window.DATA = {
     },
     {
       year: 2024,
-      img: "image/2.jpg",
+      img: "assets/images/certificates/thumb/2.webp",
+      full: "assets/images/certificates/full/2.webp",
       level: "Regional",
       type: "Certificate of Participation",
       title: "Latest Emerging Technologies",
@@ -534,6 +572,21 @@ window.DATA = {
       issuer: "ICpEP Region XII",
       signed:
         "Engr. Hannah Grace M. Parcon (DICT Representative); Engr. Percila M. Panagdato, PCpE",
+    },
+    {
+      year: 2023,
+      img: "assets/images/certificates/thumb/8.webp",
+      full: "assets/images/certificates/full/8.webp",
+      level: "International and national",
+      type: "Certificate of Participation",
+      title: "3rd International Convention and 11th National Convention of ICpEP",
+      date: "14 to 16 September 2023 (certificate dated 15 September)",
+      venue: "The Farm @ Carpenter Hill, Koronadal City, South Cotabato",
+      theme:
+        "Engineering Digital Transformation for Smart and Sustainable Communities",
+      issuer: "Institute of Computer Engineers of the Philippines (ICpEP)",
+      signed:
+        "Engr. Percila M. Panagdato, PCpE (Overall Chairman, ICpEP IntNatCon 2023; President, ICpEP-R12); Dr. Roben A. Juanatas, PCpE (National President, ICpEP)",
     },
   ],
   process: [
