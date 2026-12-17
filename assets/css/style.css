@@ -1,11 +1,3 @@
-/* ==========================================================================
-   Joever L. Sayson — portfolio
-   Editorial layout: serif display, sans body, mono metadata, hairline rules.
-   Follows the visitor's system light/dark preference. No build step.
-   ========================================================================== */
-
-/* Tokens */
-
 :root {
     --bg: #0B0C0F;
     --s1: #111318;
@@ -29,7 +21,7 @@
 }
 
 @media (prefers-color-scheme: light) {
-    :root {
+     :root {
         --bg: #F5F3EE;
         --s1: #FAF8F3;
         --s2: #ECE8DF;
@@ -45,6 +37,7 @@
         color-scheme: light;
     }
 }
+
 
 /* Base */
 
@@ -180,12 +173,12 @@ h4 {
     line-height: 1.3;
 }
 
-main > section {
+main>section {
     padding: var(--gap) 0;
     border-top: 1px solid var(--bd);
 }
 
-main > section.alt {
+main>section.alt {
     background: var(--s1);
 }
 
@@ -245,6 +238,7 @@ main > section.alt {
     max-width: 60ch;
     margin: -10px 0 clamp(28px, 3.5vw, 40px);
 }
+
 
 /* Buttons and text links */
 
@@ -323,6 +317,7 @@ main > section.alt {
     margin: 0 8px;
     color: var(--bd-strong);
 }
+
 
 /* Header */
 
@@ -406,6 +401,7 @@ nav ul a[aria-current="true"] {
 .menu-only {
     display: none;
 }
+
 
 /* Hero */
 
@@ -528,6 +524,7 @@ nav ul a[aria-current="true"] {
     text-wrap: pretty;
 }
 
+
 /* Details toggles */
 
 summary {
@@ -571,7 +568,7 @@ summary::-webkit-details-marker {
     transition: transform .18s ease, opacity .18s ease;
 }
 
-details[open] > summary .toggle::after {
+details[open]>summary .toggle::after {
     transform: translate(-50%, -50%) scaleY(0);
     opacity: 0;
 }
@@ -595,9 +592,10 @@ summary:hover .toggle {
 .svc-item[open] .svc-panel,
 .case-details[open] .case-body,
 .qa[open] .qa-body,
-.cert-year[open] > ul {
+.cert-year[open]>ul {
     animation: detail-in .22s ease-out;
 }
+
 
 /* Services */
 
@@ -609,7 +607,7 @@ summary:hover .toggle {
     border-bottom: 1px solid var(--bd);
 }
 
-.svc-item > summary {
+.svc-item>summary {
     display: grid;
     grid-template-columns: 3.6rem minmax(0, 1fr) 28px;
     align-items: center;
@@ -632,8 +630,8 @@ summary:hover .toggle {
     transition: color .15s ease;
 }
 
-.svc-item > summary:hover .svc-name,
-.svc-item[open] > summary .svc-name {
+.svc-item>summary:hover .svc-name,
+.svc-item[open]>summary .svc-name {
     color: var(--blue);
 }
 
@@ -677,6 +675,7 @@ summary:hover .toggle {
     border-color: currentColor;
 }
 
+
 /* Projects and QA */
 
 .filters {
@@ -713,7 +712,7 @@ summary:hover .toggle {
     border-bottom: 1px solid var(--bd);
 }
 
-.case-details > summary {
+.case-details>summary {
     display: grid;
     grid-template-columns: 3.6rem minmax(0, 1fr) 28px;
     align-items: start;
@@ -787,12 +786,12 @@ summary:hover .toggle {
     line-height: 1.55;
 }
 
-.case-details > summary:hover h3,
-.case-details[open] > summary h3 {
+.case-details>summary:hover h3,
+.case-details[open]>summary h3 {
     color: var(--blue);
 }
 
-.case-details > summary .toggle {
+.case-details>summary .toggle {
     margin-top: 2px;
 }
 
@@ -929,7 +928,7 @@ summary:hover .toggle {
     border-bottom: 1px solid var(--bd);
 }
 
-.qa > summary {
+.qa>summary {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto 28px;
     grid-template-areas: "title count toggle" "note count toggle";
@@ -964,12 +963,12 @@ summary:hover .toggle {
     white-space: nowrap;
 }
 
-.qa > summary .toggle {
+.qa>summary .toggle {
     grid-area: toggle;
 }
 
-.qa > summary:hover .qa-title,
-.qa[open] > summary .qa-title {
+.qa>summary:hover .qa-title,
+.qa[open]>summary .qa-title {
     color: var(--blue);
 }
 
@@ -977,7 +976,7 @@ summary:hover .toggle {
     padding: 0 0 12px;
 }
 
-.qa-body > p {
+.qa-body>p {
     margin: 0 0 20px;
     max-width: 78ch;
     color: var(--tx2);
@@ -985,7 +984,7 @@ summary:hover .toggle {
     line-height: 1.6;
 }
 
-.qa li > * {
+.qa li>* {
     display: grid;
     grid-template-columns: minmax(0, 4.2fr) minmax(0, 6fr) 108px;
     gap: 16px;
@@ -1018,6 +1017,7 @@ summary:hover .toggle {
 .qa a:hover strong {
     color: var(--blue);
 }
+
 
 /* About */
 
@@ -1105,9 +1105,19 @@ summary:hover .toggle {
     line-height: 1.6;
 }
 
+.about-research .about-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 24px;
+    max-width: none;
+    margin: 0;
+}
+
 .about-research .link-arrow {
     font-size: .88rem;
 }
+
 
 /* Expertise */
 
@@ -1155,6 +1165,7 @@ summary:hover .toggle {
     color: var(--tx2);
     font: 400 .76rem/1.5 var(--mono);
 }
+
 
 /* Experience and engagement */
 
@@ -1206,7 +1217,7 @@ summary:hover .toggle {
     line-height: 1.5;
 }
 
-.job > div:last-child > p:last-child {
+.job>div:last-child>p:last-child {
     margin: 0;
     max-width: 66ch;
     color: var(--tx);
@@ -1242,6 +1253,7 @@ summary:hover .toggle {
     color: var(--tx);
     font: italic 400 1.02rem/1.45 var(--display);
 }
+
 
 /* Process and estimate steps */
 
@@ -1287,6 +1299,7 @@ summary:hover .toggle {
 .cta-row {
     margin: clamp(30px, 4vw, 42px) 0 0;
 }
+
 
 /* Recognition and certificates */
 
@@ -1407,7 +1420,7 @@ dialog dd {
     border-bottom: 1px solid var(--bd);
 }
 
-.cert-year > summary {
+.cert-year>summary {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) 28px;
     align-items: center;
@@ -1426,12 +1439,12 @@ dialog dd {
     font: 400 .76rem/1.4 var(--mono);
 }
 
-.cert-year > summary .toggle {
+.cert-year>summary .toggle {
     width: 26px;
     height: 26px;
 }
 
-.cert-year > ul {
+.cert-year>ul {
     padding-bottom: 10px;
 }
 
@@ -1566,6 +1579,7 @@ dialog h3 {
     line-height: 1.2;
     letter-spacing: -.015em;
 }
+
 
 /* Contact */
 
@@ -1754,6 +1768,7 @@ button:disabled {
     line-height: 1.55;
 }
 
+
 /* Footer and back-to-top */
 
 footer {
@@ -1803,6 +1818,7 @@ footer .wrap {
 .ns {
     padding: 16px;
 }
+
 
 /* Responsive: header collapses before the nav runs out of room */
 
@@ -1939,7 +1955,7 @@ footer .wrap {
 }
 
 @media (max-width: 700px) {
-    .svc-item > summary {
+    .svc-item>summary {
         grid-template-columns: 2.4rem minmax(0, 1fr) 28px;
         gap: 0 10px;
         padding: 17px 0;
@@ -1954,7 +1970,7 @@ footer .wrap {
     .svc-panel dt:not(:first-child) {
         margin-top: 12px;
     }
-    .case-details > summary {
+    .case-details>summary {
         grid-template-columns: 2.4rem minmax(0, 1fr) 28px;
         gap: 0 10px;
         padding: 20px 0;
@@ -1969,13 +1985,13 @@ footer .wrap {
     .case h3 {
         font-size: clamp(1.45rem, 5.2vw, 1.85rem);
     }
-    .qa > summary {
+    .qa>summary {
         grid-template-columns: minmax(0, 1fr) 28px;
         grid-template-areas: "title toggle" "note toggle" "count toggle";
         align-items: start;
         column-gap: 14px;
     }
-    .qa > summary .toggle {
+    .qa>summary .toggle {
         align-self: center;
     }
     .qa-note {
@@ -1984,7 +2000,7 @@ footer .wrap {
     .qa-count {
         margin-top: 6px;
     }
-    .qa li > * {
+    .qa li>* {
         grid-template-columns: 1fr;
         gap: 2px;
         padding: 12px 0;
@@ -2098,10 +2114,11 @@ footer .wrap {
     .svc-item[open] .svc-panel,
     .case-details[open] .case-body,
     .qa[open] .qa-body,
-    .cert-year[open] > ul {
+    .cert-year[open]>ul {
         animation: none !important;
     }
 }
+
 
 /* Print: ink-friendly resume, with collapsed sections opened by script before printing */
 
@@ -2120,7 +2137,7 @@ footer .wrap {
     noscript {
         display: none !important;
     }
-    :root {
+     :root {
         --bg: #fff;
         --s1: #fff;
         --s2: #f3f3f3;
@@ -2136,11 +2153,11 @@ footer .wrap {
     body {
         font-size: 10.5pt;
     }
-    main > section {
+    main>section {
         padding: 14px 0;
         border-color: #bbb;
     }
-    main > section.alt {
+    main>section.alt {
         background: #fff;
     }
     h1 {
@@ -2171,9 +2188,9 @@ footer .wrap {
     .qa {
         break-inside: avoid;
     }
-    .svc-item > summary,
-    .case-details > summary,
-    .cert-year > summary {
+    .svc-item>summary,
+    .case-details>summary,
+    .cert-year>summary {
         padding: 10px 0;
     }
     .case-body,
