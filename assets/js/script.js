@@ -87,7 +87,7 @@
       { class: "case", "data-cat": c.cat },
       h(
         "details",
-        { class: "case-details" },
+        { class: "case-details", open: i === 0 ? "open" : undefined },
         h(
           "summary",
           {},
@@ -95,7 +95,24 @@
           h(
             "span",
             { class: "case-sum" },
-            h("span", { class: "kind" }, c.kind),
+            h(
+              "span",
+              { class: "case-meta" },
+              h("span", { class: "kind" }, c.kind),
+              c.url
+                ? h(
+                    "a",
+                    {
+                      class: "case-live",
+                      href: c.url,
+                      target: "_blank",
+                      rel: "noopener",
+                    },
+                    "Live site ",
+                    h("span", { "aria-hidden": "true" }, "↗"),
+                  )
+                : "",
+            ),
             h("h3", {}, c.title),
             c.summary
               ? h("span", { class: "case-summary-text" }, c.summary)
@@ -370,6 +387,16 @@
   mount("disciplines", D.expertise.map(Discipline));
   mount("boards", D.hardware.map(Board));
   mount("cases", D.cases.map(CaseStudy));
+  /* the live-site chip sits inside <summary>: open it without toggling the row */
+  const openLive = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    window.open(e.currentTarget.href, "_blank", "noopener");
+  };
+  $$(".case-live").forEach((a) => {
+    a.addEventListener("click", openLive);
+    a.setAttribute("aria-label", "Open " + a.closest(".case-sum").querySelector("h3").textContent + " live site (opens in a new tab)");
+  });
   mount("qaList", D.qa.map(QARow));
   const qaCount = $("#qaCount");
   if (qaCount) qaCount.textContent = D.qa.length + " evaluations";
