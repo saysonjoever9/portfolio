@@ -316,13 +316,13 @@
       ),
     );
 
-  /* the Sumobot award shares its certificate with the first award row */
-  const AwardFeature = (award, i) => {
+  /* the Sumobot award sits in the recognition header, not in the yearly list */
+  const AwardFeature = (award) => {
     const cert = $("#medalCert"),
       lvl = $("#medalLvl"),
       meta = $("#medalMeta");
-    if (!cert || i < 0) return;
-    cert.replaceChildren(CertButton(award, i));
+    if (!cert || !award) return;
+    cert.replaceChildren(CertButton(award, "award"));
     if (lvl) lvl.textContent = certLabel(award);
     if (meta) meta.replaceChildren(...Meta(award));
   };
@@ -401,10 +401,7 @@
   const qaCount = $("#qaCount");
   if (qaCount) qaCount.textContent = D.qa.length + " evaluations";
   mount("jobs", D.experience.map(Job));
-  AwardFeature(
-    D.certs.find((c) => c.type === "Certificate of First Place"),
-    D.certs.findIndex((c) => c.type === "Certificate of First Place"),
-  );
+  AwardFeature(D.awardCert);
   mount("certFeatured", [CertFeatured(D.featuredCert)]);
   const years = [...new Set(D.certs.map((c) => c.year))];
   mount(
@@ -431,8 +428,13 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-open]");
     if (!b) return;
+    const openKey = b.dataset.open;
     const c =
-      b.dataset.open === "feat" ? D.featuredCert : D.certs[+b.dataset.open];
+      openKey === "feat"
+        ? D.featuredCert
+        : openKey === "award"
+          ? D.awardCert
+          : D.certs[+openKey];
     lastBtn = b;
     dImg.src = c.full || c.img;
     dImg.alt = c.type + ": " + c.title;

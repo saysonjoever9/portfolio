@@ -434,6 +434,23 @@ window.DATA = {
       "assets/images/logos/logo-mgtr.png",
     ],
   ],
+  awardCert: {
+    year: 2026,
+    img: "assets/images/certificates/thumb/11.webp",
+    full: "assets/images/certificates/full/11.webp",
+    level: "Regional",
+    type: "Certificate of First Place",
+    title: "Sumobot competition",
+    event: "10th ICpEP.SE Regional Convention",
+    date: "13 February 2026",
+    venue: "KCC Convention Hall, General Santos City",
+    theme:
+      "One-ICpEP: Nation Building thru Engineering: Inspiring Change, Excellence, and Partnership",
+    issuer:
+      "Institute of Computer Engineers of the Philippines, Student Edition, Region XII",
+    signed:
+      "Engr. Mark Bryan Tenebroso (ICpEP RXII President); Raven April Shayne F. Visitas (ICpEP.SE RXII President)",
+  },
   featuredCert: {
     year: 2026,
     w: 1800,
@@ -456,23 +473,6 @@ window.DATA = {
     signed: "",
   },
   certs: [
-    {
-      year: 2026,
-      img: "assets/images/certificates/thumb/11.webp",
-      full: "assets/images/certificates/full/11.webp",
-      level: "Regional",
-      type: "Certificate of First Place",
-      title: "Sumobot competition",
-      event: "10th ICpEP.SE Regional Convention",
-      date: "13 February 2026",
-      venue: "KCC Convention Hall, General Santos City",
-      theme:
-        "One-ICpEP: Nation Building thru Engineering: Inspiring Change, Excellence, and Partnership",
-      issuer:
-        "Institute of Computer Engineers of the Philippines, Student Edition, Region XII",
-      signed:
-        "Engr. Mark Bryan Tenebroso (ICpEP RXII President); Raven April Shayne F. Visitas (ICpEP.SE RXII President)",
-    },
     {
       year: 2026,
       img: "assets/images/certificates/thumb/6.webp",
