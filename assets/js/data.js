@@ -247,6 +247,37 @@ window.DATA = {
       ],
     },
     {
+      cat: "web",
+      kind: "Multi-channel customer inbox. Prototype.",
+      title: "Omni-Inbox: one shared inbox for five customer channels",
+      summary:
+        "A customer communication prototype that puts email, chat and website messages in one queue with a clear owner.",
+      svc: "Custom Software Development",
+      url: "https://omni-inbox-ten.vercel.app/",
+      image: "assets/images/work/omni-inbox.webp",
+      imageAlt:
+        "Omni-Inbox overview dashboard showing conversation volume, channel mix, branch performance, agent workload and recent activity.",
+      stack: ["React", "Tailwind CSS", "localStorage", "Vercel"],
+      problem:
+        "Customer enquiries arrive on email, Messenger, Instagram, WhatsApp and the website. Staff switch between tabs, two people answer the same customer while other messages stay unassigned, and owners have no single view of workload or response time across branches.",
+      solution:
+        "A centralized inbox prototype: one queue across five channels, agent assignment and takeover with confirmation, internal notes and conversation history, an unassigned queue, channel settings, and Overview, Analytics and Reports screens for branch performance, agent workload and service quality.",
+      outcome:
+        "Prototype scope: channels are simulated, data stays in browser localStorage, and production authentication, role-based access, backend sync and real messaging APIs were deliberately left out.",
+      role: [
+        "Scoped a five-hour prototype, prioritizing the inbox, assignment, ownership controls and unassigned queue, and documenting what was left out.",
+        "Built the responsive React interface: workspace setup, sample data, channel filters, conversation view, internal notes and mobile back navigation.",
+        "Implemented agent assignment, reply restrictions for conversations owned by someone else, and takeover confirmation.",
+        "Added channel settings persisted in localStorage, plus Overview, Analytics and Reports screens driven by demonstration data.",
+      ],
+      flow: [
+        "Workspace setup",
+        "Unified inbox",
+        "Assign or take over",
+        "Branch & agent visibility",
+      ],
+    },
+    {
       cat: "ai",
       kind: "AI, IoT and hardware. Thesis, published.",
       title: "AgriGuard: pest and disease monitoring for banana Lakatan",

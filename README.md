@@ -31,7 +31,7 @@ portfolio/
     │   └── Joever_Sayson_Resume.pdf
     ├── images/
     │   ├── profile/            Prof.png (transparent cutout), Prof.webp (alpha, used on page)
-    │   ├── work/               Project screenshots (researchmate.webp, fieldwork.webp)
+    │   ├── work/               Project screenshots (researchmate.webp, fieldwork.webp, omni-inbox.webp)
     │   ├── certificates/
     │   │   ├── thumb/          WebP thumbnails 1–12 for the certificate list
     │   │   ├── full/           WebP full-size images 1–12 for the viewer and feature blocks
