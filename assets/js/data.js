@@ -189,7 +189,7 @@ window.DATA = {
       summary:
         "A browser-based workspace for topic discovery, literature search, and citation export.",
       svc: "AI and Machine Learning Solutions",
-      url: "https://researchmate-ai-delta.vercel.app/",
+      url: "https://researchmate-ai-v2.vercel.app/",
       image: "assets/images/work/researchmate.webp",
       imageAlt:
         "ResearchMate AI topic discovery screen with discipline filters and generated research topics.",
