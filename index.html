@@ -26,17 +26,16 @@
     <meta name="twitter:card" content="summary">
 
     <!-- Theme -->
-    <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1D222E">
 
     <!-- Favicon -->
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0C0F'/%3E%3Cpath d='M9 8h14M16 8v12a5 5 0 0 1-9 3' fill='none' stroke='%23F1F0EB' stroke-width='2.5'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
-    <link rel="preload" as="image" href="assets/images/profile/Prof.webp" type="image/webp">
+    <link rel="preload" as="image" href="assets/images/profile/Prof-hero.webp" type="image/webp">
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="assets/css/style.css">
@@ -218,14 +217,14 @@
 <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <header>
+    <header id="site-header">
         <div class="wrap">
             <nav aria-label="Main">
                 <a class="brand" href="#top" aria-label="Joever Sayson, home">
-                    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 8h14M16 8v12a5 5 0 0 1-9 3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
-                    <span>Joever Sayson</span>
+                    <svg class="brand-mark" width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 8.5h13M16 8.5v11.8a4.9 4.9 0 0 1-8.8 3" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="25.5" cy="25.5" r="2.3" fill="var(--blue)"/></svg>
+                    <span class="brand-name">Joever Sayson</span>
                 </a>
-                <button id="mb" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+                <span class="nav-pill" aria-hidden="true"></span>
                 <ul id="menu">
                     <li><a href="#services">Services</a></li>
                     <li><a href="#projects">Projects</a></li>
@@ -233,9 +232,10 @@
                     <li><a href="#experience">Experience</a></li>
                     <li><a href="#recognition">Recognition</a></li>
                     <li><a href="#contact">Contact</a></li>
-                    <li class="menu-only"><a class="menu-cta" href="#contact">Start a project</a></li>
+                    <li class="menu-only"><a class="menu-cta" href="#contact">Start a project <span aria-hidden="true">↗</span></a></li>
                 </ul>
-                <a class="btn cta" href="#contact">Start a project</a>
+                <a class="btn btn-line cta" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
+                <button id="mb" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
             </nav>
         </div>
     </header>
@@ -246,24 +246,42 @@
             <div class="wrap">
                 <div class="hero-grid">
                     <div class="hero-copy">
-                        <p class="status"><span class="dot" aria-hidden="true"></span>Available for new projects <span class="sep" aria-hidden="true">·</span> General Santos City, PH</p>
-                        <h1>I build software that runs the <em>whole system</em> — from database to hardware.</h1>
+                        <p class="status"><span class="dot" aria-hidden="true"></span><span>Available for new projects</span><span class="sep" aria-hidden="true">/</span><span>General Santos City, PH</span></p>
+                        <h1>
+                            <span class="hello">Hello! I'm</span>
+                            <span class="name">Joever Sayson<svg class="scribble" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><path d="M5 11.5C32 3.5 55 15 84 9.2S138 4.5 168 10.6 221 13.5 252 7.4 310 4.8 340 10.2 381 12 396 7.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M40 16.2c46-4 96 1.6 150-1.2 50-2.6 104-2 166 1.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".45"/></svg></span>
+                        </h1>
+                        <p class="hero-role">I build software that runs the <em>whole system</em> — from database to hardware.</p>
                         <p class="lead">I help businesses, startups and organizations build web and mobile apps, AI models, automation and IoT systems that solve real problems.</p>
                         <div class="acts">
-                            <a class="btn" href="#contact">Start a project</a>
-                            <a class="link-arrow" href="#projects">Read the case studies <span aria-hidden="true">→</span></a>
-                            <a class="link-quiet" href="assets/docs/Joever_Sayson_Resume.pdf" download="Joever_Sayson_Resume.pdf">Download resume (PDF)</a>
+                            <a class="btn" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
+                            <a class="btn btn-line" href="assets/docs/Joever_Sayson_Resume.pdf" download="Joever_Sayson_Resume.pdf">Download resume <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        </div>
+                        <a class="explore" href="#projects">
+                            <span class="explore-btn" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 5v14m0 0 6-6m-6 6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            <span class="explore-txt"><strong>Read the case studies</strong><span>Selected work and QA reviews</span></span>
+                        </a>
+                    </div>
+                    <div class="hero-visual">
+                        <figure class="portrait">
+                            <picture>
+                                <source srcset="assets/images/profile/Prof-hero.webp" type="image/webp">
+                                <img src="assets/images/profile/Prof-hero.png" alt="Portrait of Joever L. Sayson in a black suit" width="480" height="379" fetchpriority="high">
+                            </picture>
+                            <div class="portrait-reveal" aria-hidden="true">
+                                <picture>
+                                    <source srcset="assets/images/profile/Prof-hero.webp" type="image/webp">
+                                    <img src="assets/images/profile/Prof-hero.png" alt="" width="480" height="379">
+                                </picture>
+                            </div>
+                        </figure>
+                        <div class="orbit" role="group" aria-label="Profiles and contact">
+                            <a class="orb orb-1" href="https://github.com/saysonjoever9" target="_blank" rel="noopener" aria-label="GitHub profile (opens in a new tab)"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+                            <a class="orb orb-2" href="https://www.facebook.com/lance.sayson.58" target="_blank" rel="noopener" aria-label="Facebook profile (opens in a new tab)"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 21.5v-8.1h2.72l.41-3.16H13.6V8.22c0-.91.25-1.54 1.57-1.54h1.67V3.85c-.29-.04-1.28-.12-2.44-.12-2.41 0-4.06 1.47-4.06 4.18v2.33H7.61v3.16h2.73v8.1h3.26z"/></svg></a>
+                            <a class="orb orb-3" href="mailto:saysonjoever9@gmail.com" aria-label="Email Joever Sayson"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                            <a class="orb orb-4" href="https://www.semanticscholar.org/author/2442383721" target="_blank" rel="noopener" aria-label="Semantic Scholar profile (opens in a new tab)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6c3-1.1 6-1 9 .8 3-1.8 6-1.9 9-.8v12c-3-1.1-6-1-9 .8-3-1.8-6-1.9-9-.8V6zM12 6.8v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                         </div>
                     </div>
-                    <figure class="portrait">
-                        <div class="portrait-frame">
-                            <picture>
-                                <source srcset="assets/images/profile/Prof.webp" type="image/webp">
-                                <img src="assets/images/profile/Prof.png" alt="Portrait of Joever L. Sayson in a black suit" width="607" height="411" fetchpriority="high">
-                            </picture>
-                        </div>
-                        <figcaption><strong>Joever L. Sayson</strong><span>Independent software engineer</span></figcaption>
-                    </figure>
                 </div>
                 <ul class="hero-facts" aria-label="At a glance">
                     <li><span class="k">Experience</span><span class="v">Freelance since 2023. Currently maintaining a hospital records system.</span></li>
@@ -277,7 +295,10 @@
         <section id="services">
             <div class="wrap">
                 <div class="sec-head">
-                    <h2>Services</h2>
+                    <div>
+                        <p class="eyebrow">Capabilities</p>
+                        <h2>Services</h2>
+                    </div>
                     <p class="intro">Find the problem you have. Open a service to see what it solves, who it is for, what you receive and what changes for your business.</p>
                 </div>
                 <div id="services-list" class="svc"></div>
@@ -287,14 +308,17 @@
         <section id="projects">
             <div class="wrap">
                 <div class="sec-head">
-                    <h2>Selected work</h2>
+                    <div>
+                        <p class="eyebrow">Case files</p>
+                        <h2>Selected work</h2>
+                    </div>
                     <p class="intro">Case studies and independent QA reviews. Open a project to read the problem, what I built and how the system works.</p>
                 </div>
                 <div class="filters" role="group" aria-label="Filter projects">
-                    <button type="button" aria-pressed="true" data-f="all">All</button>
-                    <button type="button" aria-pressed="false" data-f="ai">AI and IoT</button>
-                    <button type="button" aria-pressed="false" data-f="web">Full-stack</button>
-                    <button type="button" aria-pressed="false" data-f="qa">QA evaluations</button>
+                    <button type="button" aria-pressed="true" data-f="all" data-count="6">All</button>
+                    <button type="button" aria-pressed="false" data-f="ai" data-count="3">AI and IoT</button>
+                    <button type="button" aria-pressed="false" data-f="web" data-count="3">Full-stack</button>
+                    <button type="button" aria-pressed="false" data-f="qa" data-count="16">QA evaluations</button>
                 </div>
                 <div id="cases"></div>
                 <details id="qa" class="qa">
@@ -314,6 +338,7 @@
 
         <section id="about">
             <div class="wrap">
+                <p class="eyebrow">Profile</p>
                 <h2 class="statement">I am a Computer Engineering graduate who builds complete systems, not isolated apps. <span>AI analyzes the data, software makes the decision, a database keeps the record, and hardware carries out the action.</span></h2>
                 <div class="two">
                     <div class="prose">
@@ -326,11 +351,11 @@
                     <div>
                         <p class="label">How I structure a system</p>
                         <ol class="layers" aria-label="How I structure a system">
-                            <li><strong>AI layer</strong>Analyzes data, classifies images, predicts</li>
-                            <li><strong>Software layer</strong>Logic, decisions, workflows</li>
-                            <li><strong>Data layer</strong>Stores and protects information</li>
-                            <li><strong>Interface layer</strong>Web and mobile apps</li>
-                            <li><strong>Hardware layer</strong>Sensing, spraying, control</li>
+                            <li><strong>AI layer</strong><span>Analyzes data, classifies images, predicts</span></li>
+                            <li><strong>Software layer</strong><span>Logic, decisions, workflows</span></li>
+                            <li><strong>Data layer</strong><span>Stores and protects information</span></li>
+                            <li><strong>Interface layer</strong><span>Web and mobile apps</span></li>
+                            <li><strong>Hardware layer</strong><span>Sensing, spraying, control</span></li>
                         </ol>
                     </div>
                 </div>
@@ -351,7 +376,13 @@
 
         <section id="expertise">
             <div class="wrap">
-                <h2>Expertise, by discipline</h2>
+                <div class="sec-head">
+                    <div>
+                        <p class="eyebrow">Disciplines</p>
+                        <h2>Expertise, by discipline</h2>
+                    </div>
+                    <p class="intro">Five areas I work across, from interface code to embedded hardware, backed by shipped systems and a published CNN study.</p>
+                </div>
                 <div id="disciplines" class="discs"></div>
                 <h3 class="sub">Boards I build on</h3>
                 <ul id="boards" class="boards"></ul>
@@ -360,18 +391,31 @@
 
         <section id="experience">
             <div class="wrap">
-                <h2>Experience</h2>
+                <div class="sec-head">
+                    <div>
+                        <p class="eyebrow">Track record</p>
+                        <h2>Experience</h2>
+                    </div>
+                    <p class="intro">Hospital records, freelance delivery, data work and an IoT-focused internship — the practice behind the case studies.</p>
+                </div>
                 <ol id="jobs" class="jobs"></ol>
             </div>
         </section>
 
         <section id="recognition">
             <div class="wrap">
+                <div class="sec-head">
+                    <div>
+                        <p class="eyebrow">Credentials</p>
+                        <h2>Recognition</h2>
+                    </div>
+                    <p class="intro">A regional Sumobot championship, a peer-reviewed publication and ten conference certificates. Every document opens to full size.</p>
+                </div>
                 <div class="cert-feat medal-feat">
                     <div id="medalCert" class="medal-cert"></div>
                     <div class="cert-info">
                         <p class="lvl" id="medalLvl"></p>
-                        <h2 class="medal">1st place, R12 ICpEP.SE Sumobot, 2026</h2>
+                        <h3 class="medal">1st place, R12 ICpEP.SE Sumobot, 2026</h3>
                         <p class="medal-sub">Regional champion, Region 12 (SOCCSKSARGEN). Robotics, embedded programming and hardware integration under competition pressure.</p>
                         <dl id="medalMeta"></dl>
                     </div>
@@ -393,33 +437,49 @@
 
         <section id="process" class="alt">
             <div class="wrap">
-                <h2>How a project moves</h2>
+                <div class="sec-head">
+                    <div>
+                        <p class="eyebrow">Method</p>
+                        <h2>How a project moves</h2>
+                    </div>
+                    <p class="intro">Six stages from first message to handover, each with a review point you can see before the next step begins.</p>
+                </div>
                 <ol id="steps" class="steps"></ol>
             </div>
         </section>
 
         <section id="engagement">
             <div class="wrap">
-                <h2>Ways to work together</h2>
-                <p class="intro wide">Cost depends on scope, complexity, requirements and timeline, so I quote each project individually instead of listing fixed prices. Request an estimate and I will price what the work actually involves.</p>
+                <div class="sec-head">
+                    <div>
+                        <p class="eyebrow">Engagement</p>
+                        <h2>Ways to work together</h2>
+                    </div>
+                    <p class="intro">Cost depends on scope, complexity, requirements and timeline, so I quote each project individually instead of listing fixed prices. Request an estimate and I will price what the work actually involves.</p>
+                </div>
                 <ul id="engage" class="engage"></ul>
                 <h3 class="sub">How an estimate works</h3>
                 <ol id="estimate" class="steps four"></ol>
-                <p class="cta-row"><a class="btn" href="#contact">Request a project estimate</a></p>
+                <p class="cta-row"><a class="btn" href="#contact">Request a project estimate <span aria-hidden="true">↗</span></a></p>
             </div>
         </section>
 
         <section id="contact">
             <div class="wrap">
                 <div class="contact-head">
-                    <h2>Tell me what you need built</h2>
+                    <div>
+                        <p class="eyebrow">Contact</p>
+                        <h2>Tell me what you need built</h2>
+                    </div>
                     <p id="resp" class="resp">I read every inquiry and reply within two business days, with questions or a proposed next step.</p>
                 </div>
-                <a class="mail" href="mailto:saysonjoever9@gmail.com">saysonjoever9@gmail.com</a>
+                <a class="mail" href="mailto:saysonjoever9@gmail.com">saysonjoever9@gmail.com <span aria-hidden="true">↗</span></a>
                 <div class="contact-grid">
                     <form id="f" novalidate>
-                        <label>Name<input name="name" autocomplete="name" maxlength="100" required><span class="err" aria-live="polite"></span></label>
-                        <label>Email<input name="email" type="email" autocomplete="email" maxlength="150" required><span class="err" aria-live="polite"></span></label>
+                        <div class="row2">
+                            <label>Name<input name="name" autocomplete="name" maxlength="100" required><span class="err" aria-live="polite"></span></label>
+                            <label>Email<input name="email" type="email" autocomplete="email" maxlength="150" required><span class="err" aria-live="polite"></span></label>
+                        </div>
                         <label>Service you need<select name="service" required><option value="">Choose a service</option></select><span class="err" aria-live="polite"></span></label>
                         <div class="row2">
                             <label>Budget range (PHP, or equivalent)<select name="budget"></select><input name="budget_custom" id="budgetCustom" maxlength="60" placeholder="Type your budget, e.g. PHP 50,000" hidden></label>
@@ -427,7 +487,7 @@
                         </div>
                         <label>Project description<textarea name="message" rows="6" maxlength="3000" placeholder="What problem are you trying to solve, who will use it, and what does success look like?" required></textarea><span class="err" aria-live="polite"></span></label>
                         <label class="hp" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
-                        <div><button id="send" class="btn" type="submit">Send project inquiry</button></div>
+                        <div class="form-foot"><button id="send" class="btn" type="submit">Send project inquiry <span aria-hidden="true">↗</span></button><span class="form-note">Opens your email app with the details filled in.</span></div>
                         <p id="fs" role="status"></p>
                     </form>
                     <aside class="contact-aside" aria-label="Direct links">
@@ -437,7 +497,7 @@
                             <li><a href="https://www.facebook.com/lance.sayson.58" target="_blank" rel="noopener">Facebook <span aria-hidden="true">↗</span></a></li>
                             <li><a href="assets/docs/Joever_Sayson_Resume.pdf" download="Joever_Sayson_Resume.pdf">Download resume (PDF) <span aria-hidden="true">↓</span></a></li>
                         </ul>
-                        <p class="aside-note">Based in General Santos City, Philippines.</p>
+                        <p class="aside-note">Based in General Santos City, Philippines. Working remotely and on-site across Region 12.</p>
                     </aside>
                 </div>
             </div>
@@ -445,7 +505,14 @@
     </main>
 
     <footer>
-        <div class="wrap"><span id="y"></span><span>Joever L. Sayson · General Santos City, Philippines</span></div>
+        <div class="wrap">
+            <div class="footer-brand">
+                <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 8.5h13M16 8.5v11.8a4.9 4.9 0 0 1-8.8 3" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="25.5" cy="25.5" r="2.3" fill="var(--blue)"/></svg>
+                <span>Joever L. Sayson</span>
+            </div>
+            <span class="footer-loc">General Santos City, Philippines</span>
+            <span id="y"></span>
+        </div>
     </footer>
 
     <button id="top-btn" type="button" aria-label="Back to top" title="Back to top">
@@ -455,6 +522,4 @@
     <script src="assets/js/data.js"></script>
     <script src="assets/js/script.js"></script>
 </body>
-
-
 </html>

@@ -1,0 +1,41 @@
+{
+  "redirects": [
+    { "source": "/index", "destination": "/", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/home.html", "destination": "/", "permanent": true },
+    { "source": "/loader.html", "destination": "/", "permanent": true },
+    { "source": "/about", "destination": "/#about", "permanent": true },
+    { "source": "/about.html", "destination": "/#about", "permanent": true },
+    { "source": "/approach", "destination": "/#process", "permanent": true },
+    { "source": "/approach.html", "destination": "/#process", "permanent": true },
+    { "source": "/certificates", "destination": "/#recognition", "permanent": true },
+    { "source": "/certificates.html", "destination": "/#recognition", "permanent": true },
+    { "source": "/contact", "destination": "/#contact", "permanent": true },
+    { "source": "/contact.html", "destination": "/#contact", "permanent": true },
+    { "source": "/experience", "destination": "/#experience", "permanent": true },
+    { "source": "/experience.html", "destination": "/#experience", "permanent": true },
+    { "source": "/projects", "destination": "/#projects", "permanent": true },
+    { "source": "/projects.html", "destination": "/#projects", "permanent": true },
+    { "source": "/qa", "destination": "/#qa", "permanent": true },
+    { "source": "/qa.html", "destination": "/#qa", "permanent": true },
+    { "source": "/research", "destination": "/#certFeatured", "permanent": true },
+    { "source": "/research.html", "destination": "/#certFeatured", "permanent": true },
+    { "source": "/skills", "destination": "/#expertise", "permanent": true },
+    { "source": "/skills.html", "destination": "/#expertise", "permanent": true },
+    { "source": "/agriguard", "destination": "/#projects", "permanent": true },
+    { "source": "/work/agriguard", "destination": "/#projects", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/google938d59b46199e795.html",
+      "headers": [{ "key": "Content-Type", "value": "text/html; charset=utf-8" }]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}

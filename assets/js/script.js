@@ -29,7 +29,7 @@
     const el = document.getElementById(id);
     if (el) el.replaceChildren(...nodes);
   };
-  const pad2 = (n) => String(n + 1).padStart(2, "0");
+  const num = (n) => String(n + 1);
   const toggle = () => h("span", { class: "toggle", "aria-hidden": "true" });
 
   /* ---------- components ---------- */
@@ -40,7 +40,7 @@
       h(
         "summary",
         {},
-        h("span", { class: "svc-no" }, pad2(i)),
+        h("span", { class: "svc-no" }, num(i)),
         h("h3", { class: "svc-name" }, s.name),
         toggle(),
       ),
@@ -81,6 +81,74 @@
   const Board = ([name, spec]) =>
     h("li", {}, h("strong", {}, name), h("span", {}, spec));
 
+  const Flip = (c) => {
+    const front = c.image
+      ? h(
+          "div",
+          { class: "flip-face flip-front has-image" },
+          h("img", {
+            src: c.image,
+            alt: c.imageAlt || c.title,
+            loading: "lazy",
+            decoding: "async",
+            width: "1000",
+            height: "625",
+          }),
+        )
+      : h(
+          "div",
+          { class: "flip-face flip-front flip-poster" },
+          h("span", { class: "fp-kicker" }, c.kind),
+          h("strong", { class: "fp-title" }, c.title),
+        );
+    const back = h(
+      "div",
+      { class: "flip-face flip-back", "aria-hidden": "true" },
+      h(
+        "div",
+        { class: "fb-block" },
+        h("span", { class: "fb-k" }, "System flow"),
+        h(
+          "ol",
+          { class: "flow fb-flow" },
+          (c.flow || []).map((f) => h("li", {}, f)),
+        ),
+      ),
+      c.stack
+        ? h(
+            "div",
+            { class: "fb-block" },
+            h("span", { class: "fb-k" }, "Stack"),
+            list("tags fb-tags", c.stack),
+          )
+        : "",
+    );
+    return h(
+      "div",
+      { class: "flip", "data-flip": c.title },
+      h(
+        "div",
+        { class: "flip-stage" },
+        h("div", { class: "flip-inner" }, front, back),
+        h(
+          "button",
+          {
+            class: "flip-btn",
+            type: "button",
+            "aria-pressed": "false",
+            "aria-label": "Flip preview: " + c.title,
+          },
+          h(
+            "span",
+            { class: "flip-chip" },
+            h("span", { "aria-hidden": "true" }, "↻"),
+            h("span", { class: "flip-txt" }, "Flip preview"),
+          ),
+        ),
+      ),
+    );
+  };
+
   const CaseStudy = (c, i) =>
     h(
       "article",
@@ -91,7 +159,7 @@
         h(
           "summary",
           {},
-          h("span", { class: "case-no" }, pad2(i)),
+          h("span", { class: "case-no" }, num(i)),
           h(
             "span",
             { class: "case-sum" },
@@ -123,20 +191,7 @@
         h(
           "div",
           { class: "case-body" },
-          c.image
-            ? h(
-                "figure",
-                { class: "case-shot" },
-                h("img", {
-                  src: c.image,
-                  alt: c.imageAlt || c.title,
-                  loading: "lazy",
-                  decoding: "async",
-                  width: "1000",
-                  height: "625",
-                }),
-              )
-            : "",
+          Flip(c),
           c.stack ? list("tags", c.stack) : "",
           h(
             "div",
@@ -397,6 +452,29 @@
     a.addEventListener("click", openLive);
     a.setAttribute("aria-label", "Open " + a.closest(".case-sum").querySelector("h3").textContent + " live site (opens in a new tab)");
   });
+  /* project preview flip */
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".flip-btn");
+    if (!b) return;
+    const wrap = b.closest(".flip");
+    const on = wrap.classList.toggle("is-flipped");
+    const front = $(".flip-front", wrap),
+      back = $(".flip-back", wrap);
+    b.setAttribute("aria-pressed", String(on));
+    $(".flip-txt", b).textContent = on ? "Show preview" : "Flip preview";
+    b.setAttribute(
+      "aria-label",
+      (on ? "Show front preview: " : "Flip preview: ") +
+        (wrap.dataset.flip || ""),
+    );
+    if (on) {
+      front.setAttribute("aria-hidden", "true");
+      back.removeAttribute("aria-hidden");
+    } else {
+      front.removeAttribute("aria-hidden");
+      back.setAttribute("aria-hidden", "true");
+    }
+  });
   mount("qaList", D.qa.map(QARow));
   const qaCount = $("#qaCount");
   if (qaCount) qaCount.textContent = D.qa.length + " evaluations";
@@ -502,9 +580,68 @@
     if (menu.classList.contains("open") && !e.target.closest("nav"))
       setMenu(false);
   });
+  addEventListener("resize", () => {
+    if (innerWidth > 1080 && menu.classList.contains("open")) setMenu(false);
+  });
 
   const navLinks = $$("#menu a:not(.menu-cta)"),
     secs = navLinks.map((a) => $(a.getAttribute("href")));
+  const pill = $(".nav-pill"),
+    navEl = $("nav"),
+    navMenu = $("#menu"),
+    menuLinks = $$("#menu > li > a:not(.menu-cta)");
+  let pillHover = null;
+  const placePill = (a) => {
+    if (!pill || !navEl) return;
+    if (!a || innerWidth <= 1080) {
+      pill.style.opacity = "0";
+      return;
+    }
+    const nr = navEl.getBoundingClientRect(),
+      r = a.getBoundingClientRect();
+    pill.style.width = r.width.toFixed(1) + "px";
+    pill.style.transform =
+      "translate3d(" +
+      (r.left - nr.left).toFixed(1) +
+      "px," +
+      (r.top - nr.top + (r.height - 36) / 2).toFixed(1) +
+      "px,0)";
+    pill.style.opacity = "1";
+  };
+  const activeLink = () =>
+    menuLinks.find((a) => a.getAttribute("aria-current") === "true") || null;
+  const syncPill = () => placePill(pillHover || activeLink());
+  if (pill && menuLinks.length) {
+    menuLinks.forEach((a) => {
+      a.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "touch" || innerWidth <= 1080) return;
+        pillHover = a;
+        placePill(a);
+      });
+      a.addEventListener("focus", () => {
+        if (innerWidth <= 1080) return;
+        pillHover = a;
+        placePill(a);
+      });
+    });
+    navMenu.addEventListener("pointerleave", () => {
+      pillHover = null;
+      placePill(activeLink());
+    });
+    navMenu.addEventListener("focusout", (e) => {
+      if (!navMenu.contains(e.relatedTarget)) {
+        pillHover = null;
+        placePill(activeLink());
+      }
+    });
+    addEventListener("resize", () => {
+      pillHover = null;
+      syncPill();
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncPill);
+    }
+  }
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
       (es) =>
@@ -513,6 +650,7 @@
           navLinks.forEach((a) => a.removeAttribute("aria-current"));
           const i = secs.indexOf(e.target);
           if (i > -1) navLinks[i].setAttribute("aria-current", "true");
+          syncPill();
         }),
       { rootMargin: "-40% 0px -55% 0px" },
     );
@@ -534,16 +672,211 @@
     }),
   );
 
-  /* back-to-top visibility */
+  /* header state, hero parallax and back-to-top visibility */
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const topBtn = $("#top-btn");
+  const header = $("#site-header");
+  const hero = $(".hero");
   let ticking = false;
+
+  /* liquid cursor reveal on the hero portrait + magnetic calls to action */
+  if (!reduce && finePointer && hero) {
+    const portrait = $(".portrait", hero);
+    if (portrait) {
+      let tx = 0,
+        ty = 0,
+        cx = 0,
+        cy = 0,
+        on = false,
+        rafId = 0;
+      const drawLiquid = () => {
+        rafId = 0;
+        cx += (tx - cx) * 0.18;
+        cy += (ty - cy) * 0.18;
+        if (Math.abs(tx - cx) < 0.3) cx = tx;
+        if (Math.abs(ty - cy) < 0.3) cy = ty;
+        portrait.style.setProperty("--lx", cx.toFixed(1) + "px");
+        portrait.style.setProperty("--ly", cy.toFixed(1) + "px");
+        if (Math.abs(tx - cx) > 0.2 || Math.abs(ty - cy) > 0.2) {
+          rafId = requestAnimationFrame(drawLiquid);
+        }
+      };
+      const kickLiquid = () => {
+        if (!rafId) rafId = requestAnimationFrame(drawLiquid);
+      };
+      hero.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch") return;
+        const r = portrait.getBoundingClientRect();
+        tx = Math.min(Math.max(e.clientX - r.left, -260), r.width + 260);
+        ty = Math.min(Math.max(e.clientY - r.top, -260), r.height + 260);
+        if (!on) {
+          on = true;
+          cx = tx;
+          cy = ty;
+          hero.classList.add("liquid-on");
+        }
+        kickLiquid();
+      });
+      const stopLiquid = () => {
+        if (!on) return;
+        on = false;
+        hero.classList.remove("liquid-on");
+      };
+      hero.addEventListener("pointerleave", stopLiquid);
+      addEventListener("blur", stopLiquid);
+    }
+
+    $$(".acts .btn, .explore, #site-header .cta, #contact .mail, #send").forEach(
+      (el) => {
+        const strength = el.classList.contains("mail") ? 9 : 5;
+        const move = (e) => {
+          if (e.pointerType === "touch") return;
+          const r = el.getBoundingClientRect();
+          const curX = parseFloat(el.style.getPropertyValue("--mag-x")) || 0;
+          const curY = parseFloat(el.style.getPropertyValue("--mag-y")) || 0;
+          const baseLeft = r.left - curX,
+            baseTop = r.top - curY;
+          const dx = r.width
+            ? (e.clientX - (baseLeft + r.width / 2)) / (r.width / 2)
+            : 0;
+          const dy = r.height
+            ? (e.clientY - (baseTop + r.height / 2)) / (r.height / 2)
+            : 0;
+          el.style.setProperty(
+            "--mag-x",
+            (Math.max(-1, Math.min(1, dx)) * strength).toFixed(2) + "px",
+          );
+          el.style.setProperty(
+            "--mag-y",
+            (Math.max(-1, Math.min(1, dy)) * strength * 0.8).toFixed(2) + "px",
+          );
+        };
+        const reset = () => {
+          el.style.setProperty("--mag-x", "0px");
+          el.style.setProperty("--mag-y", "0px");
+        };
+        el.addEventListener("pointerenter", move);
+        el.addEventListener("pointermove", move);
+        el.addEventListener("pointerleave", reset);
+        el.addEventListener("pointercancel", reset);
+        el.addEventListener("blur", reset);
+      },
+    );
+  }
+
+  /* scroll reveal: blocks come in as they enter, and re-arm once fully
+     off-screen so both scrolling down and scrolling up replay the motion */
+  if (!reduce && "IntersectionObserver" in window) {
+    const rv = [];
+    const addRv = (el, variant = "up", delay = 0) => {
+      if (!el || el.hasAttribute("data-rv")) return;
+      el.setAttribute("data-rv", variant);
+      if (delay) el.style.setProperty("--rv-delay", delay + "ms");
+      rv.push(el);
+    };
+    const addGroup = (els, step = 60, max = 260, start = 0, variant = "up") =>
+      $$(els).forEach((el, i) =>
+        addRv(el, variant, start + Math.min(i * step, max)),
+      );
+
+    $$(".sec-head").forEach((head) => {
+      addRv($(".eyebrow", head), "fade");
+      addRv($("h2", head), "up", 30);
+      addRv($(".intro", head), "up", 110);
+    });
+    addGroup("#services .svc-item", 45, 270, 0, "clip");
+    addGroup(".filters button", 40, 120);
+    addGroup("#cases .case", 70, 210);
+    addRv($("#qa"), "up", 80);
+
+    addRv($("#about > .wrap > .eyebrow"), "fade");
+    addRv($("#about .statement"), "up", 40);
+    $$("#about .prose p").forEach((p, i) => addRv(p, "up", i * 70));
+    addRv($("#about .two .label"), "up", 80);
+    $$("#about .layers li").forEach((li, i) =>
+      addRv(li, "up", 140 + i * 55),
+    );
+    addRv($("#about .about-research"), "zoom", 40);
+
+    addGroup("#disciplines .disc", 70, 280, 0, "clip");
+    addRv($("#expertise .sub"), "up");
+    addGroup("#boards li", 55, 220);
+
+    addGroup("#jobs .job", 70, 210);
+
+    addRv($("#recognition .medal-feat"), "zoom");
+    addRv($("#certFeatured .cert-feat"), "up", 40);
+    addRv($("#recognition .sub"), "up");
+    addGroup("#certGroups .cert-year", 70, 140);
+
+    addGroup("#steps li", 65, 260);
+
+    addGroup("#engage .engage-item", 65, 195);
+    addRv($("#engagement .sub"), "up");
+    addGroup("#estimate li", 65, 195);
+    addRv($("#engagement .cta-row"), "up", 40);
+
+    addRv($("#contact .contact-head .eyebrow"), "fade");
+    addRv($("#contact .contact-head h2"), "up", 30);
+    addRv($("#contact .resp"), "up", 110);
+    addRv($("#contact .mail"), "up", 40);
+    addRv($("#f"), "up", 80);
+    addRv($("#contact .contact-aside"), "up", 160);
+
+    addRv($("footer .footer-brand"), "fade");
+    addRv($("footer .footer-loc"), "up", 50);
+    addRv($("footer #y"), "fade", 110);
+
+    if (rv.length) {
+      document.documentElement.classList.add("reveal-ready");
+      const showObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("is-in");
+          });
+        },
+        { rootMargin: "-64px 0px -8% 0px", threshold: 0.01 },
+      );
+      const hideObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) entry.target.classList.remove("is-in");
+          });
+        },
+        { rootMargin: "0px", threshold: 0 },
+      );
+      rv.forEach((el) => {
+        showObs.observe(el);
+        hideObs.observe(el);
+      });
+    }
+  }
+
   const updateTop = () => {
-    topBtn.classList.toggle("show", document.documentElement.scrollTop > 900);
+    const sy = document.documentElement.scrollTop || document.body.scrollTop;
+    topBtn.classList.toggle("show", sy > 900);
+    if (header) header.classList.toggle("scrolled", sy > 12);
+    if (hero && !reduce) {
+      const span = Math.max(1, hero.offsetHeight * 0.9);
+      hero.style.setProperty(
+        "--hp",
+        Math.min(1, Math.max(0, sy / span)).toFixed(4),
+      );
+    }
     ticking = false;
   };
   addEventListener(
     "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(updateTop);
+    },
+    { passive: true },
+  );
+  addEventListener(
+    "resize",
     () => {
       if (ticking) return;
       ticking = true;
