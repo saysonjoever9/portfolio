@@ -1,0 +1,9 @@
+{
+  "name":"Joever Sayson | Software Engineer",
+  "short_name":"Joever Sayson",
+  "icons":[{"src":"images/brand/js-tab.svg","sizes":"any","type":"image/svg+xml"}],
+  "start_url":"../",
+  "theme_color":"#f9f8f4",
+  "background_color":"#f9f8f4",
+  "display":"browser"
+}

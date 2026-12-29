@@ -1,0 +1,216 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://saysonjoever9.vercel.app/#website",
+      "url": "https://saysonjoever9.vercel.app/",
+      "name": "Joever L. Sayson",
+      "alternateName": "Joever Sayson Portfolio",
+      "publisher": {
+        "@id": "https://saysonjoever9.vercel.app/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://saysonjoever9.vercel.app/#person",
+      "name": "Joever L. Sayson",
+      "alternateName": [
+        "Joever Sayson",
+        "Sayson L. Joever"
+      ],
+      "url": "https://saysonjoever9.vercel.app/",
+      "image": "https://saysonjoever9.vercel.app/assets/images/profile/Prof.png",
+      "jobTitle": "Independent Software Engineer",
+      "description": "Computer Engineer and independent software engineer specializing in custom software, full-stack development, artificial intelligence, machine learning, automation, and hardware-software integration.",
+      "award": "1st place, Sumobot Competition, 10th ICpEP.SE Regional Convention (2026)",
+      "knowsAbout": [
+        "Software engineering",
+        "Full-stack web development",
+        "Mobile app development",
+        "Machine learning",
+        "Computer vision",
+        "Internet of Things",
+        "Business process automation"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "General Santos City",
+        "addressCountry": "PH"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Holy Trinity College of General Santos City"
+      },
+      "sameAs": [
+        "https://www.semanticscholar.org/author/2442383721",
+        "https://github.com/saysonjoever9",
+        "https://www.facebook.com/lance.sayson.58"
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://saysonjoever9.vercel.app/#service",
+      "name": "Joever L. Sayson, Software Development Services",
+      "url": "https://saysonjoever9.vercel.app/",
+      "image": "https://saysonjoever9.vercel.app/assets/images/profile/Prof.png",
+      "email": "saysonjoever9@gmail.com",
+      "provider": {
+        "@id": "https://saysonjoever9.vercel.app/#person"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "General Santos City",
+        "addressCountry": "PH"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Philippines"
+        },
+        {
+          "@type": "City",
+          "name": "General Santos City"
+        }
+      ],
+      "knowsAbout": [
+        "Custom software development",
+        "Web application development",
+        "AI development",
+        "Business automation"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Software development services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Custom Software Development"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Full-Stack Web Application Development"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Mobile Application Development"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "AI and Machine Learning Solutions"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Business Process Automation"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "System Development and Integration"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Database Design and Management"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Hardware–Software and IoT Integration"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Technical Support and System Maintenance"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://saysonjoever9.vercel.app/#publication",
+      "name": "Pest and Disease Monitoring System for Banana Lakatan Farming Using CNN Algorithm",
+      "headline": "Pest and Disease Monitoring System for Banana Lakatan Farming Using CNN Algorithm",
+      "url": "https://journals.e-palli.com/home/index.php/ajaset/article/view/7712",
+      "sameAs": "https://doi.org/10.54536/ajaset.v10i2.7712",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.54536/ajaset.v10i2.7712"
+      },
+      "datePublished": "2026-06-13",
+      "inLanguage": "en",
+      "pagination": "1-6",
+      "keywords": [
+        "CNN",
+        "Computer vision",
+        "IoT integration",
+        "Smart agriculture"
+      ],
+      "author": [
+        {
+          "@id": "https://saysonjoever9.vercel.app/#person"
+        },
+        {
+          "@type": "Person",
+          "name": "Zyryx H. Lusañes"
+        },
+        {
+          "@type": "Person",
+          "name": "Yzyl S. Domingo"
+        },
+        {
+          "@type": "Person",
+          "name": "Hardy M. Bankas"
+        },
+        {
+          "@type": "Person",
+          "name": "Lloyd O. Arenas"
+        }
+      ],
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "2",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "10",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "American Journal of Agricultural Science, Engineering, and Technology",
+            "issn": [
+              "2158-8104",
+              "2164-0920"
+            ],
+            "publisher": {
+              "@type": "Organization",
+              "name": "E-palli"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

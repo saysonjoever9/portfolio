@@ -21,9 +21,7 @@
     { "source": "/research", "destination": "/#certFeatured", "permanent": true },
     { "source": "/research.html", "destination": "/#certFeatured", "permanent": true },
     { "source": "/skills", "destination": "/#expertise", "permanent": true },
-    { "source": "/skills.html", "destination": "/#expertise", "permanent": true },
-    { "source": "/agriguard", "destination": "/#projects", "permanent": true },
-    { "source": "/work/agriguard", "destination": "/#projects", "permanent": true }
+    { "source": "/skills.html", "destination": "/#expertise", "permanent": true }
   ],
   "headers": [
     {

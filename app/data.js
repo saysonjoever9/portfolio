@@ -1,5 +1,4 @@
-﻿/* Content only. Edit here; components in script.js render it. */
-window.DATA = {
+export default {
   contact: {
     email: "saysonjoever9@gmail.com",
     endpoint: "",
@@ -190,7 +189,7 @@ window.DATA = {
         "A browser-based workspace for topic discovery, literature search, and citation export.",
       svc: "AI and Machine Learning Solutions",
       url: "https://researchmate-ai-v2.vercel.app/",
-      image: "assets/images/work/researchmate.webp",
+      image: "/assets/images/work/researchmate.webp",
       imageAlt:
         "ResearchMate AI topic discovery screen with discipline filters and generated research topics.",
       stack: [
@@ -225,7 +224,7 @@ window.DATA = {
         "A plain-language guide that makes the five computing disciplines concrete for incoming students.",
       svc: "Full-Stack Web Application Development",
       url: "https://fieldwork-lemon.vercel.app/",
-      image: "assets/images/work/fieldwork.webp",
+      image: "/assets/images/work/fieldwork.webp",
       imageAlt:
         "Fieldwork homepage asking how computing solves real problems, with a hospital scenario and five discipline tabs.",
       stack: [
@@ -254,7 +253,7 @@ window.DATA = {
         "A customer communication prototype that puts email, chat and website messages in one queue with a clear owner.",
       svc: "Custom Software Development",
       url: "https://omni-inbox-ten.vercel.app/",
-      image: "assets/images/work/omni-inbox.webp",
+      image: "/assets/images/work/omni-inbox.webp",
       imageAlt:
         "Omni-Inbox overview dashboard showing conversation volume, channel mix, branch performance, agent workload and recent activity.",
       stack: ["React", "Tailwind CSS", "localStorage", "Vercel"],
@@ -275,89 +274,6 @@ window.DATA = {
         "Unified inbox",
         "Assign or take over",
         "Branch & agent visibility",
-      ],
-    },
-    {
-      cat: "ai",
-      kind: "AI, IoT and hardware. Thesis, published.",
-      title: "AgriGuard: pest and disease monitoring for banana Lakatan",
-      summary:
-        "A CNN-based monitor that classifies crop disease and triggers automated spraying.",
-      svc: "Hardware–Software and IoT Integration",
-      outcome:
-        "Published in the American Journal of Agricultural Science, Engineering, and Technology, Vol. 10, No. 2 (2026).",
-      stack: [
-        "Python",
-        "TensorFlow",
-        "Keras",
-        "OpenCV",
-        "Arduino",
-        "Raspberry Pi",
-      ],
-      problem:
-        "Manual inspection is slow and depends on individual expertise, so it does not scale across a plantation.",
-      solution:
-        "A working prototype that classifies pests and diseases from camera images with a CNN, then triggers an automated spraying mechanism with no manual step.",
-      role: [
-        "Trained and evaluated the CNN classifier; experimented with ViT and YOLO approaches.",
-        "Integrated sensors and actuators on Arduino and Raspberry Pi.",
-        "Built the hardware-to-software communication layer and spraying control.",
-        "Developed the monitoring dashboard and database integration.",
-      ],
-      flow: [
-        "Camera & sensors",
-        "CNN model",
-        "Decision layer",
-        "Actuators",
-        "Dashboard",
-      ],
-    },
-    {
-      cat: "ai",
-      kind: "Computer vision",
-      title: "PlantDoc: one model for many crops",
-      summary:
-        "A transfer-learning model that diagnoses 33 plant diseases across multiple crops.",
-      svc: "AI and Machine Learning Solutions",
-      stack: ["Python", "TensorFlow", "OpenCV", "Flask"],
-      problem:
-        "Most plant-disease models cover a single crop, which does not help farmers who grow several.",
-      solution:
-        "A transfer-learning CNN that detects 33 disease types across multiple plants. A user uploads a leaf image and receives a diagnosis with confidence scores.",
-      role: [
-        "Built the OpenCV pipeline that normalizes real-world leaf images.",
-        "Applied transfer learning to a pre-trained CNN backbone.",
-        "Wrote the Flask inference server and upload interface, and evaluated failure modes.",
-      ],
-      flow: [
-        "Leaf image upload",
-        "OpenCV pipeline",
-        "Transfer-learned CNN",
-        "Diagnosis + confidence",
-      ],
-    },
-    {
-      cat: "web",
-      kind: "Full-stack. Real business client.",
-      title: "Stock management and sales system for an electronics shop",
-      summary:
-        "Inventory and point-of-sale software for a local electronics and sensors shop.",
-      svc: "Full-Stack Web Application Development",
-      stack: ["Laravel", "PHP", "MySQL"],
-      problem:
-        "A local electronics and sensors shop tracked inventory by hand, causing stockouts, mismatched sales records and no separation of roles.",
-      solution:
-        "An inventory and point-of-sale system with real-time stock updates, low-stock alerts, sales reports, receipts, and separate admin and cashier access.",
-      role: [
-        "Designed the relational schema for products, categories, sales and users.",
-        "Built the Laravel backend with role-based access control.",
-        "Implemented stock deduction, low-stock alerts, reporting and receipts.",
-      ],
-      flow: [
-        "Products & stock",
-        "Point-of-sale entry",
-        "Stock deducted",
-        "Alerts & reports",
       ],
     },
   ],
@@ -441,34 +357,34 @@ window.DATA = {
       "Medical records system management",
       "Mindanao Medical Center, Inc., General Santos City. Full-time.",
       "Maintaining the hospital’s records management system: encoding and validating patient information, supporting data privacy and access control, and troubleshooting for users.",
-      "assets/images/logos/logo-mmc.png",
+      "/assets/images/logos/logo-mmc.png",
     ],
     [
       "2023 to present",
       "Freelance software engineer",
       "Remote and General Santos City",
       "End-to-end projects in full-stack and mobile (Laravel, React, Flutter), computer vision (Python, TensorFlow, OpenCV) and IoT systems linking applications to Arduino, ESP32 and Raspberry Pi.",
-      "assets/images/logos/logo-joever.svg",
+      "/assets/images/logos/logo-joever.svg",
     ],
     [
       "2025 to present",
       "Freelance data analyst",
       "Dun & Bradstreet (dnb.com), remote",
       "Freelance data analysis: cleaning and validating business data, finding patterns and anomalies, and turning the results into clear reports and summaries the team can act on.",
-      "assets/images/logos/logo-dnb.png",
+      "/assets/images/logos/logo-dnb.png",
     ],
     [
       "June to July 2025",
       "On-the-job training",
       "Mommy Gina Tuna Resources Inc., General Santos City",
       "Helped build and test internal web applications, configured an IoT room-temperature monitoring system for storage areas, and handled network troubleshooting and IT support.",
-      "assets/images/logos/logo-mgtr.png",
+      "/assets/images/logos/logo-mgtr.png",
     ],
   ],
   awardCert: {
     year: 2026,
-    img: "assets/images/certificates/thumb/11.webp",
-    full: "assets/images/certificates/full/11.webp",
+    img: "/assets/images/certificates/thumb/11.webp",
+    full: "/assets/images/certificates/full/11.webp",
     level: "Regional",
     type: "Certificate of First Place",
     title: "Sumobot competition",
@@ -486,8 +402,8 @@ window.DATA = {
     year: 2026,
     w: 1800,
     h: 1276,
-    img: "assets/images/certificates/thumb/12.webp",
-    full: "assets/images/certificates/full/12.webp",
+    img: "/assets/images/certificates/thumb/12.webp",
+    full: "/assets/images/certificates/full/12.webp",
     level: "International",
     type: "Certificate of Publication",
     title:
@@ -506,8 +422,8 @@ window.DATA = {
   certs: [
     {
       year: 2026,
-      img: "assets/images/certificates/thumb/6.webp",
-      full: "assets/images/certificates/full/6.webp",
+      img: "/assets/images/certificates/thumb/6.webp",
+      full: "/assets/images/certificates/full/6.webp",
       level: "Regional",
       type: "Certificate of Appreciation",
       title: "10th ICpEP.SE Regional Convention",
@@ -521,8 +437,8 @@ window.DATA = {
     },
     {
       year: 2026,
-      img: "assets/images/certificates/thumb/7.webp",
-      full: "assets/images/certificates/full/7.webp",
+      img: "/assets/images/certificates/thumb/7.webp",
+      full: "/assets/images/certificates/full/7.webp",
       level: "Regional",
       type: "Certificate of Appreciation",
       title: "Tech Talk I",
@@ -534,8 +450,8 @@ window.DATA = {
     },
     {
       year: 2026,
-      img: "assets/images/certificates/thumb/10.webp",
-      full: "assets/images/certificates/full/10.webp",
+      img: "/assets/images/certificates/thumb/10.webp",
+      full: "/assets/images/certificates/full/10.webp",
       level: "Regional",
       type: "Certificate of Appreciation",
       title: "Tech Talk II",
@@ -547,8 +463,8 @@ window.DATA = {
     },
     {
       year: 2025,
-      img: "assets/images/certificates/thumb/9.webp",
-      full: "assets/images/certificates/full/9.webp",
+      img: "/assets/images/certificates/thumb/9.webp",
+      full: "/assets/images/certificates/full/9.webp",
       level: "Regional",
       type: "Certificate of Participation",
       title: "9th ICpEP.SE Regional Convention",
@@ -562,8 +478,8 @@ window.DATA = {
     },
     {
       year: 2025,
-      img: "assets/images/certificates/thumb/3.webp",
-      full: "assets/images/certificates/full/3.webp",
+      img: "/assets/images/certificates/thumb/3.webp",
+      full: "/assets/images/certificates/full/3.webp",
       level: "Regional",
       type: "Certificate of Appreciation",
       title: "Ethical AI for Sustainable Solution",
@@ -575,8 +491,8 @@ window.DATA = {
     },
     {
       year: 2025,
-      img: "assets/images/certificates/thumb/4.webp",
-      full: "assets/images/certificates/full/4.webp",
+      img: "/assets/images/certificates/thumb/4.webp",
+      full: "/assets/images/certificates/full/4.webp",
       level: "Regional",
       type: "Certificate of Appreciation",
       title: "Innovate Technology and Technopreneurship",
@@ -589,8 +505,8 @@ window.DATA = {
     },
     {
       year: 2024,
-      img: "assets/images/certificates/thumb/5.webp",
-      full: "assets/images/certificates/full/5.webp",
+      img: "/assets/images/certificates/thumb/5.webp",
+      full: "/assets/images/certificates/full/5.webp",
       level: "Regional",
       type: "Certificate of Participation",
       title: "Artificial Intelligence",
@@ -603,8 +519,8 @@ window.DATA = {
     },
     {
       year: 2024,
-      img: "assets/images/certificates/thumb/1.webp",
-      full: "assets/images/certificates/full/1.webp",
+      img: "/assets/images/certificates/thumb/1.webp",
+      full: "/assets/images/certificates/full/1.webp",
       level: "Regional",
       type: "Certificate of Participation",
       title: "8th ICpEP.SE Regional Convention",
@@ -618,8 +534,8 @@ window.DATA = {
     },
     {
       year: 2024,
-      img: "assets/images/certificates/thumb/2.webp",
-      full: "assets/images/certificates/full/2.webp",
+      img: "/assets/images/certificates/thumb/2.webp",
+      full: "/assets/images/certificates/full/2.webp",
       level: "Regional",
       type: "Certificate of Participation",
       title: "Latest Emerging Technologies",
@@ -632,8 +548,8 @@ window.DATA = {
     },
     {
       year: 2023,
-      img: "assets/images/certificates/thumb/8.webp",
-      full: "assets/images/certificates/full/8.webp",
+      img: "/assets/images/certificates/thumb/8.webp",
+      full: "/assets/images/certificates/full/8.webp",
       level: "International and national",
       type: "Certificate of Participation",
       title:
